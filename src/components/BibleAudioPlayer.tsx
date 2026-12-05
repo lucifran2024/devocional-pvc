@@ -1,5 +1,6 @@
 'use client';
 
+import { versaoValida } from '@/lib/versoes-biblia';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { Headphones, Play, Pause, X, Loader2, SkipBack, SkipForward, Check, ChevronUp } from 'lucide-react';
@@ -206,6 +207,7 @@ export function BibleAudioPlayer({
                     livroId,
                     capitulo,
                     voz: vozEscolhida,
+                    versao: versaoValida(versao).codigo,
                     verses: lista.map((v) => ({ verse: v.verse, text: v.text, chapter: v.chapter })),
                 }),
             });
@@ -339,7 +341,7 @@ export function BibleAudioPlayer({
         try {
             ms.metadata = new MediaMetadata({
                 title: referencia,
-                artist: `Bíblia ${versao} · ${fonteAtual || nomeDaVoz(voz)}`,
+                artist: `Bíblia ${versaoValida(versao).nome} · ${fonteAtual || nomeDaVoz(voz)}`,
                 album: 'PVC Bíblia',
                 artwork: [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
             });

@@ -1,3 +1,5 @@
+import { hashVersosAudio } from '@/lib/bible-audio-cache';
+import { versaoValida } from '@/lib/versoes-biblia';
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import {
@@ -34,7 +36,8 @@ const BUCKET = 'bible-audio';
 
 // v4 = lê o título das seções e pausa só na pontuação (12/11/2026)
 // v3 = leitura com pausas e anúncio (v2 era texto corrido)
-const CACHE_VERSION = 'v4';
+// v5: texto e tradução integram a identidade; não reutiliza v4 potencialmente misturado.
+const CACHE_VERSION = 'v5';
 
 const MAX_VERSES = 250;
 const MP3_BITRATE = 48000; // audio-24khz-48kbitrate-mono-mp3
@@ -45,17 +48,6 @@ interface VersiculoEntrada {
     verse: number;
     text: string;
     chapter?: number;
-}
-
-// Hash curto do conjunto pedido (capítulo:versículo). O Ler Passagem manda
-// só a parte do dia, às vezes de 2 capítulos.
-function hashVersos(verses: VersiculoEntrada[]): string {
-    const key = verses.map(v => (v.chapter ? `${v.chapter}:${v.verse}` : String(v.verse))).join(',');
-    let h = 5381;
-    for (let i = 0; i < key.length; i++) {
-        h = ((h << 5) + h + key.charCodeAt(i)) >>> 0;
-    }
-    return h.toString(36);
 }
 
 const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -91,7 +83,7 @@ async function sintetizarBloco(bloco: Fala[], voz: string): Promise<ArrayBuffer 
 }
 
 export async function POST(request: Request) {
-    let body: { livroId?: number; capitulo?: number; verses?: VersiculoEntrada[]; voz?: string };
+    let body: { livroId?: number; capitulo?: number; verses?: VersiculoEntrada[]; voz?: string; versao?: string };
     try {
         body = await request.json();
     } catch {
@@ -102,6 +94,7 @@ export async function POST(request: Request) {
     const capitulo = Number(body.capitulo);
     const verses = Array.isArray(body.verses) ? body.verses.slice(0, MAX_VERSES) : [];
     const vozEscolhida = escolherVozNarracao(body.voz);
+    const versao = versaoValida(body.versao).codigo;
 
     if (!livroId || !capitulo || verses.length === 0) {
         return NextResponse.json({ ok: false, error: 'parametros_invalidos' }, { status: 400 });
@@ -109,7 +102,7 @@ export async function POST(request: Request) {
 
     // A gravação pronta só vale para o texto NTLH idêntico ao narrado.
     // Não misturar traduções nem servir capítulo inteiro à leitura parcial.
-    if (vozEscolhida === VOZ_VOICESTUDIO_MASCULINA) {
+    if (versao === 'NTLH' && vozEscolhida === VOZ_VOICESTUDIO_MASCULINA) {
         const gravacao = gravacaoVoiceStudio(livroId, capitulo, verses);
         if (gravacao) {
             return NextResponse.json({
@@ -142,7 +135,7 @@ export async function POST(request: Request) {
     // O mesmo vale para os títulos de seção: mudou um título, narra de novo.
     const pronuncia = assinaturaDePronuncia(textosFalados(versos));
     const titulos = assinaturaDosTitulos(versos);
-    const pastaCap = `${voz}/${CACHE_VERSION}/${livroId}/${capitulo}/${hashVersos(verses)}${titulos ? `-t${titulos}` : ''}${pronuncia ? `-p${pronuncia}` : ''}`;
+    const pastaCap = `${voz}/${CACHE_VERSION}/${livroId}/${capitulo}/${versao}/${hashVersosAudio(verses, capitulo, versao)}${titulos ? `-t${titulos}` : ''}${pronuncia ? `-p${pronuncia}` : ''}`;
     const fullPath = `${pastaCap}/full.mp3`;
     const metaPath = `${pastaCap}/full.json`;
     const fonte = `Narração · ${nomeDaVoz(voz)}${vozEscolhida !== voz ? ' (reserva)' : ''}`;

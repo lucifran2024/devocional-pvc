@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { parseReferencia } from '@/lib/bible-api';
 import { PLANO_ANUAL, diaDoPlanoAnual, datasDoCicloAnual, passagemDoPlanoAnual } from '@/lib/plano-anual';
 import { lerVersaoPlano, salvarVersaoPlano, versaoValida, VERSOES_BIBLIA } from '@/lib/versoes-biblia';
 
@@ -13,6 +14,8 @@ describe('plano anual livro a livro', () => {
         PLANO_ANUAL.dias.forEach((d,i) => {
             expect(d.data).toBe(new Date(Date.parse(PLANO_ANUAL.inicio)+i*86400000).toISOString().slice(0,10));
             expect(d.referencia).not.toMatch(/[,;]/);
+            const parsed = parseReferencia(d.referencia);
+            expect([parsed?.livroId, parsed?.capituloInicio, parsed?.capituloFim], d.referencia).toEqual([d.livroId, d.inicio, d.fim]);
         });
         expect(passagemDoPlanoAnual(PLANO_ANUAL.inicio)?.referencia).toBe('Gênesis 1-3');
         expect(diaDoPlanoAnual('2026-12-05')).toBeNull();
@@ -25,12 +28,17 @@ describe('plano anual livro a livro', () => {
 });
 describe('tradução persistente do leitor',()=>{
     it('mantém NTLH como padrão e salva a escolha entre as versões da biblioteca',()=>{
-        localStorage.clear();
-        expect(lerVersaoPlano()).toBe('NTLH');
-        expect(VERSOES_BIBLIA).toHaveLength(10);
-        salvarVersaoPlano('NVIPT');
-        expect(lerVersaoPlano()).toBe('NVIPT');
-        expect(versaoValida('inexistente').codigo).toBe('NTLH');
-        localStorage.clear();
+        const valores = new Map<string, string>();
+        vi.stubGlobal('localStorage', {
+            getItem: (k: string) => valores.get(k) ?? null,
+            setItem: (k: string, v: string) => valores.set(k, v),
+        });
+        try {
+            expect(lerVersaoPlano()).toBe('NTLH');
+            expect(VERSOES_BIBLIA).toHaveLength(10);
+            salvarVersaoPlano('NVIPT');
+            expect(lerVersaoPlano()).toBe('NVIPT');
+            expect(versaoValida('inexistente').codigo).toBe('NTLH');
+        } finally { vi.unstubAllGlobals(); }
     });
 });

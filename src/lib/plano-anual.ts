@@ -15,5 +15,5 @@ export function passagemDoPlanoAnual(data: string): PassagemSecao6 | null {
 }
 
 export function datasDoCicloAnual(datas: string[], data: string): string[] {
-    return diaDoPlanoAnual(data) ? datas.filter(d => dias.has(d)) : datas;
+    return data >= PLANO_ANUAL.inicio ? datas.filter(d => dias.has(d)) : datas;
 }

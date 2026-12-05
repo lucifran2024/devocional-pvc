@@ -1,5 +1,5 @@
 import { supabase, getDataHoje } from '@/lib/supabase';
-import { PLANO_ANUAL, diaDoPlanoAnual, datasDoCicloAnual } from './plano-anual';
+import { PLANO_ANUAL, datasDoCicloAnual } from './plano-anual';
 
 // ===========================================
 // LEITURA DIÁRIA — marcação de "lido" por data e progresso anual.
@@ -21,7 +21,7 @@ export interface ProgressoLeituraAnual {
 let _totalDiasCache: number | null = null;
 
 export async function getTotalDiasPlano(): Promise<number> {
-    if (diaDoPlanoAnual(getDataHoje())) return PLANO_ANUAL.dias.length;
+    if (getDataHoje() >= PLANO_ANUAL.inicio) return PLANO_ANUAL.dias.length;
     if (_totalDiasCache !== null) return _totalDiasCache;
     try {
         const { data, error } = await supabase.storage

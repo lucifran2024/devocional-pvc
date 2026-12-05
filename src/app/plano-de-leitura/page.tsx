@@ -423,7 +423,7 @@ function VersiculosInterativos({
                 body: {
                     modo_id: 'explicar_passagem',
                     versao,
-                    data: new Date().toISOString().split('T')[0],
+                    data: getDataHoje(),
                     referencia: `${livroNome} ${cap}:${v.verse}`,
                     versiculos: `(${v.verse}) ${v.text}`,
                     parte: 1
@@ -473,7 +473,7 @@ function VersiculosInterativos({
                 <div className="mb-4">
                     <BibleAudioPlayer
                         key={`${livroId}-${capitulo}-${versao}`}
-                        versao={versaoValida(versao).nome}
+                        versao={versao}
                         versiculos={versiculos}
                         capitulo={capitulo}
                         livroId={livroId}
@@ -1877,7 +1877,7 @@ Escolha o caminho e comece quando quiser.`;
             body: {
                 modo_id: 'explicar_passagem',
                 versao,
-                data: new Date().toISOString().split('T')[0],
+                data: passagem?.data || getDataHoje(),
                 referencia: pedido.referencia,
                 versiculos: pedido.versiculos,
                 parte: pedido.parte,
@@ -1916,7 +1916,7 @@ Escolha o caminho e comece quando quiser.`;
             body: {
                 modo_id: 'estudo_biblico',
                 versao,
-                data: new Date().toISOString().split('T')[0],
+                data: passagem?.data || getDataHoje(),
                 referencia: passagem.referencia,
                 versiculos: versiculosTexto,
                 tipo_estudo: tipoEstudo
@@ -1999,7 +1999,7 @@ Escolha o caminho e comece quando quiser.`;
                         body: {
                             modo_id: 'estudo_biblico',
                             versao,
-                            data: new Date().toISOString().split('T')[0],
+                            data: passagem?.data || getDataHoje(),
                             referencia: passagem.referencia,
                             versiculos: versiculosTexto,
                             tipo_estudo: 'versiculos_chave'
@@ -2185,7 +2185,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                         modo_id: 'explicar_testamento',
                         versao,
                         passagem_unica: opcoesTestamento.length === 1,
-                        data: new Date().toISOString().split('T')[0],
+                        data: passagem?.data || getDataHoje(),
                         testamento,
                         referencia: pedido.referencia,
                         versiculos: pedido.versiculos,

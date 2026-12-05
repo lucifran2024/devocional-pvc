@@ -1,5 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import planoAnual from '../../../public/plano-livro-a-livro.json' with { type: 'json' };
+import planoAnual from './plano-livro-a-livro.json' with { type: 'json' };
 const referenciasPlanoAnual = new Map(planoAnual.dias.map(d => [d.data, d.referencia]));
 function referenciaAnual(data: unknown): string {
   return typeof data === 'string' ? referenciasPlanoAnual.get(data) || '' : '';
@@ -2036,8 +2036,7 @@ Gere agora:
       const quantidadeVersiculos = Number.isFinite(quantidadeInformada) && quantidadeInformada > 0
         ? quantidadeInformada
         : Math.max(1, versiculosTexto.split('\n').filter((linha: string) => /^\s*\d+\s/.test(linha)).length);
-      const { maxPalavras: maxPalavrasExplicacao,
-        versao: nomeVersaoLeitura, maxTokens: maxTokensExplicacao } = limitesExplicacao(quantidadeVersiculos);
+      const { maxPalavras: maxPalavrasExplicacao, maxTokens: maxTokensExplicacao } = limitesExplicacao(quantidadeVersiculos);
 
       console.log(`📖 Referência: ${referenciaPassagem}, Parte: ${parteAtual}, Versículos: ${quantidadeVersiculos}`);
 
@@ -2075,6 +2074,7 @@ Gere agora:
         quantidade: quantidadeVersiculos,
         contexto,
         maxPalavras: maxPalavrasExplicacao,
+        versao: nomeVersaoLeitura,
       });
 
       const modelosExplicacaoDireta = [
@@ -2565,7 +2565,7 @@ Escolha de 2 a 5 versículos-chave (nunca mais que 5, nunca menos que 2).
           if (supabaseUrl && serviceKey) {
             const cacheClient = createClient(supabaseUrl, serviceKey);
             await cacheClient.from('estudo_cache').upsert(
-              { referencia: referenciaPassagem, tipo_estudo: tipoEstudo, resultado },
+              { referencia: referenciaPassagem, tipo_estudo: chaveCacheEstudo, resultado },
               { onConflict: 'referencia,tipo_estudo' }
             );
           }

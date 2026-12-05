@@ -3041,7 +3041,7 @@ function BibliotecaPage() {
                     {/* Narração do capítulo (Azure; voz do aparelho sem internet) */}
                     <BibleAudioPlayer
                         key={`${livroAtual.abrev}-${capituloAtual}-${versaoBiblia.codigo}`}
-                        versao={versaoBiblia.nome}
+                        versao={versaoBiblia.codigo}
                         versiculos={versiculos}
                         capitulo={capituloAtual}
                         livroId={LIVRO_PARA_ID[livroAtual.abrev] || 1}

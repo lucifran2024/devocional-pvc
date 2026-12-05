@@ -1,0 +1,2562 @@
+{
+  "id": "livro-a-livro-2026-2027",
+  "inicio": "2026-12-06",
+  "fim": "2027-12-05",
+  "dias": [
+    {
+      "data": "2026-12-06",
+      "referencia": "Gênesis 1-3",
+      "livroId": 1,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2026-12-07",
+      "referencia": "Gênesis 4-7",
+      "livroId": 1,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2026-12-08",
+      "referencia": "Gênesis 8-10",
+      "livroId": 1,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2026-12-09",
+      "referencia": "Gênesis 11-14",
+      "livroId": 1,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2026-12-10",
+      "referencia": "Gênesis 15-17",
+      "livroId": 1,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2026-12-11",
+      "referencia": "Gênesis 18-21",
+      "livroId": 1,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2026-12-12",
+      "referencia": "Gênesis 22-25",
+      "livroId": 1,
+      "inicio": 22,
+      "fim": 25
+    },
+    {
+      "data": "2026-12-13",
+      "referencia": "Gênesis 26-28",
+      "livroId": 1,
+      "inicio": 26,
+      "fim": 28
+    },
+    {
+      "data": "2026-12-14",
+      "referencia": "Gênesis 29-32",
+      "livroId": 1,
+      "inicio": 29,
+      "fim": 32
+    },
+    {
+      "data": "2026-12-15",
+      "referencia": "Gênesis 33-35",
+      "livroId": 1,
+      "inicio": 33,
+      "fim": 35
+    },
+    {
+      "data": "2026-12-16",
+      "referencia": "Gênesis 36-39",
+      "livroId": 1,
+      "inicio": 36,
+      "fim": 39
+    },
+    {
+      "data": "2026-12-17",
+      "referencia": "Gênesis 40-42",
+      "livroId": 1,
+      "inicio": 40,
+      "fim": 42
+    },
+    {
+      "data": "2026-12-18",
+      "referencia": "Gênesis 43-46",
+      "livroId": 1,
+      "inicio": 43,
+      "fim": 46
+    },
+    {
+      "data": "2026-12-19",
+      "referencia": "Gênesis 47-50",
+      "livroId": 1,
+      "inicio": 47,
+      "fim": 50
+    },
+    {
+      "data": "2026-12-20",
+      "referencia": "Êxodo 1-3",
+      "livroId": 2,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2026-12-21",
+      "referencia": "Êxodo 4-6",
+      "livroId": 2,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2026-12-22",
+      "referencia": "Êxodo 7-10",
+      "livroId": 2,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2026-12-23",
+      "referencia": "Êxodo 11-13",
+      "livroId": 2,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2026-12-24",
+      "referencia": "Êxodo 14-16",
+      "livroId": 2,
+      "inicio": 14,
+      "fim": 16
+    },
+    {
+      "data": "2026-12-25",
+      "referencia": "Êxodo 17-20",
+      "livroId": 2,
+      "inicio": 17,
+      "fim": 20
+    },
+    {
+      "data": "2026-12-26",
+      "referencia": "Êxodo 21-23",
+      "livroId": 2,
+      "inicio": 21,
+      "fim": 23
+    },
+    {
+      "data": "2026-12-27",
+      "referencia": "Êxodo 24-26",
+      "livroId": 2,
+      "inicio": 24,
+      "fim": 26
+    },
+    {
+      "data": "2026-12-28",
+      "referencia": "Êxodo 27-30",
+      "livroId": 2,
+      "inicio": 27,
+      "fim": 30
+    },
+    {
+      "data": "2026-12-29",
+      "referencia": "Êxodo 31-33",
+      "livroId": 2,
+      "inicio": 31,
+      "fim": 33
+    },
+    {
+      "data": "2026-12-30",
+      "referencia": "Êxodo 34-36",
+      "livroId": 2,
+      "inicio": 34,
+      "fim": 36
+    },
+    {
+      "data": "2026-12-31",
+      "referencia": "Êxodo 37-40",
+      "livroId": 2,
+      "inicio": 37,
+      "fim": 40
+    },
+    {
+      "data": "2027-01-01",
+      "referencia": "Levítico 1-3",
+      "livroId": 3,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-01-02",
+      "referencia": "Levítico 4-6",
+      "livroId": 3,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-01-03",
+      "referencia": "Levítico 7-10",
+      "livroId": 3,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-01-04",
+      "referencia": "Levítico 11-13",
+      "livroId": 3,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-01-05",
+      "referencia": "Levítico 14-16",
+      "livroId": 3,
+      "inicio": 14,
+      "fim": 16
+    },
+    {
+      "data": "2027-01-06",
+      "referencia": "Levítico 17-20",
+      "livroId": 3,
+      "inicio": 17,
+      "fim": 20
+    },
+    {
+      "data": "2027-01-07",
+      "referencia": "Levítico 21-23",
+      "livroId": 3,
+      "inicio": 21,
+      "fim": 23
+    },
+    {
+      "data": "2027-01-08",
+      "referencia": "Levítico 24-27",
+      "livroId": 3,
+      "inicio": 24,
+      "fim": 27
+    },
+    {
+      "data": "2027-01-09",
+      "referencia": "Números 1-3",
+      "livroId": 4,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-01-10",
+      "referencia": "Números 4-6",
+      "livroId": 4,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-01-11",
+      "referencia": "Números 7",
+      "livroId": 4,
+      "inicio": 7,
+      "fim": 7
+    },
+    {
+      "data": "2027-01-12",
+      "referencia": "Números 8-10",
+      "livroId": 4,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-01-13",
+      "referencia": "Números 11-13",
+      "livroId": 4,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-01-14",
+      "referencia": "Números 14-16",
+      "livroId": 4,
+      "inicio": 14,
+      "fim": 16
+    },
+    {
+      "data": "2027-01-15",
+      "referencia": "Números 17-19",
+      "livroId": 4,
+      "inicio": 17,
+      "fim": 19
+    },
+    {
+      "data": "2027-01-16",
+      "referencia": "Números 20-23",
+      "livroId": 4,
+      "inicio": 20,
+      "fim": 23
+    },
+    {
+      "data": "2027-01-17",
+      "referencia": "Números 24-26",
+      "livroId": 4,
+      "inicio": 24,
+      "fim": 26
+    },
+    {
+      "data": "2027-01-18",
+      "referencia": "Números 27-29",
+      "livroId": 4,
+      "inicio": 27,
+      "fim": 29
+    },
+    {
+      "data": "2027-01-19",
+      "referencia": "Números 30-32",
+      "livroId": 4,
+      "inicio": 30,
+      "fim": 32
+    },
+    {
+      "data": "2027-01-20",
+      "referencia": "Números 33-36",
+      "livroId": 4,
+      "inicio": 33,
+      "fim": 36
+    },
+    {
+      "data": "2027-01-21",
+      "referencia": "Deuteronômio 1-3",
+      "livroId": 5,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-01-22",
+      "referencia": "Deuteronômio 4-6",
+      "livroId": 5,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-01-23",
+      "referencia": "Deuteronômio 7-10",
+      "livroId": 5,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-01-24",
+      "referencia": "Deuteronômio 11-13",
+      "livroId": 5,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-01-25",
+      "referencia": "Deuteronômio 14-17",
+      "livroId": 5,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-01-26",
+      "referencia": "Deuteronômio 18-20",
+      "livroId": 5,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-01-27",
+      "referencia": "Deuteronômio 21-23",
+      "livroId": 5,
+      "inicio": 21,
+      "fim": 23
+    },
+    {
+      "data": "2027-01-28",
+      "referencia": "Deuteronômio 24-27",
+      "livroId": 5,
+      "inicio": 24,
+      "fim": 27
+    },
+    {
+      "data": "2027-01-29",
+      "referencia": "Deuteronômio 28-30",
+      "livroId": 5,
+      "inicio": 28,
+      "fim": 30
+    },
+    {
+      "data": "2027-01-30",
+      "referencia": "Deuteronômio 31-34",
+      "livroId": 5,
+      "inicio": 31,
+      "fim": 34
+    },
+    {
+      "data": "2027-01-31",
+      "referencia": "Josué 1-3",
+      "livroId": 6,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-02-01",
+      "referencia": "Josué 4-6",
+      "livroId": 6,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-02-02",
+      "referencia": "Josué 7-10",
+      "livroId": 6,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-02-03",
+      "referencia": "Josué 11-13",
+      "livroId": 6,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-02-04",
+      "referencia": "Josué 14-17",
+      "livroId": 6,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-02-05",
+      "referencia": "Josué 18-20",
+      "livroId": 6,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-02-06",
+      "referencia": "Josué 21-24",
+      "livroId": 6,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-02-07",
+      "referencia": "Juízes 1-3",
+      "livroId": 7,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-02-08",
+      "referencia": "Juízes 4-7",
+      "livroId": 7,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-02-09",
+      "referencia": "Juízes 8-10",
+      "livroId": 7,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-02-10",
+      "referencia": "Juízes 11-14",
+      "livroId": 7,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-02-11",
+      "referencia": "Juízes 15-17",
+      "livroId": 7,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2027-02-12",
+      "referencia": "Juízes 18-21",
+      "livroId": 7,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2027-02-13",
+      "referencia": "Rute 1-2",
+      "livroId": 8,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-02-14",
+      "referencia": "Rute 3-4",
+      "livroId": 8,
+      "inicio": 3,
+      "fim": 4
+    },
+    {
+      "data": "2027-02-15",
+      "referencia": "1 Samuel 1-3",
+      "livroId": 9,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-02-16",
+      "referencia": "1 Samuel 4-6",
+      "livroId": 9,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-02-17",
+      "referencia": "1 Samuel 7-10",
+      "livroId": 9,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-02-18",
+      "referencia": "1 Samuel 11-13",
+      "livroId": 9,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-02-19",
+      "referencia": "1 Samuel 14-17",
+      "livroId": 9,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-02-20",
+      "referencia": "1 Samuel 18-20",
+      "livroId": 9,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-02-21",
+      "referencia": "1 Samuel 21-24",
+      "livroId": 9,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-02-22",
+      "referencia": "1 Samuel 25-27",
+      "livroId": 9,
+      "inicio": 25,
+      "fim": 27
+    },
+    {
+      "data": "2027-02-23",
+      "referencia": "1 Samuel 28-31",
+      "livroId": 9,
+      "inicio": 28,
+      "fim": 31
+    },
+    {
+      "data": "2027-02-24",
+      "referencia": "2 Samuel 1-3",
+      "livroId": 10,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-02-25",
+      "referencia": "2 Samuel 4-6",
+      "livroId": 10,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-02-26",
+      "referencia": "2 Samuel 7-10",
+      "livroId": 10,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-02-27",
+      "referencia": "2 Samuel 11-13",
+      "livroId": 10,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-02-28",
+      "referencia": "2 Samuel 14-17",
+      "livroId": 10,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-03-01",
+      "referencia": "2 Samuel 18-20",
+      "livroId": 10,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-03-02",
+      "referencia": "2 Samuel 21-24",
+      "livroId": 10,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-03-03",
+      "referencia": "1 Reis 1-3",
+      "livroId": 11,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-03-04",
+      "referencia": "1 Reis 4-6",
+      "livroId": 11,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-03-05",
+      "referencia": "1 Reis 7-9",
+      "livroId": 11,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-03-06",
+      "referencia": "1 Reis 10-12",
+      "livroId": 11,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-03-07",
+      "referencia": "1 Reis 13-15",
+      "livroId": 11,
+      "inicio": 13,
+      "fim": 15
+    },
+    {
+      "data": "2027-03-08",
+      "referencia": "1 Reis 16-18",
+      "livroId": 11,
+      "inicio": 16,
+      "fim": 18
+    },
+    {
+      "data": "2027-03-09",
+      "referencia": "1 Reis 19-22",
+      "livroId": 11,
+      "inicio": 19,
+      "fim": 22
+    },
+    {
+      "data": "2027-03-10",
+      "referencia": "2 Reis 1-3",
+      "livroId": 12,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-03-11",
+      "referencia": "2 Reis 4-7",
+      "livroId": 12,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-03-12",
+      "referencia": "2 Reis 8-10",
+      "livroId": 12,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-03-13",
+      "referencia": "2 Reis 11-14",
+      "livroId": 12,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-03-14",
+      "referencia": "2 Reis 15-17",
+      "livroId": 12,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2027-03-15",
+      "referencia": "2 Reis 18-21",
+      "livroId": 12,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2027-03-16",
+      "referencia": "2 Reis 22-25",
+      "livroId": 12,
+      "inicio": 22,
+      "fim": 25
+    },
+    {
+      "data": "2027-03-17",
+      "referencia": "1 Crônicas 1-3",
+      "livroId": 13,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-03-18",
+      "referencia": "1 Crônicas 4-6",
+      "livroId": 13,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-03-19",
+      "referencia": "1 Crônicas 7-9",
+      "livroId": 13,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-03-20",
+      "referencia": "1 Crônicas 10-12",
+      "livroId": 13,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-03-21",
+      "referencia": "1 Crônicas 13-16",
+      "livroId": 13,
+      "inicio": 13,
+      "fim": 16
+    },
+    {
+      "data": "2027-03-22",
+      "referencia": "1 Crônicas 17-19",
+      "livroId": 13,
+      "inicio": 17,
+      "fim": 19
+    },
+    {
+      "data": "2027-03-23",
+      "referencia": "1 Crônicas 20-22",
+      "livroId": 13,
+      "inicio": 20,
+      "fim": 22
+    },
+    {
+      "data": "2027-03-24",
+      "referencia": "1 Crônicas 23-25",
+      "livroId": 13,
+      "inicio": 23,
+      "fim": 25
+    },
+    {
+      "data": "2027-03-25",
+      "referencia": "1 Crônicas 26-29",
+      "livroId": 13,
+      "inicio": 26,
+      "fim": 29
+    },
+    {
+      "data": "2027-03-26",
+      "referencia": "2 Crônicas 1-3",
+      "livroId": 14,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-03-27",
+      "referencia": "2 Crônicas 4-6",
+      "livroId": 14,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-03-28",
+      "referencia": "2 Crônicas 7-9",
+      "livroId": 14,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-03-29",
+      "referencia": "2 Crônicas 10-13",
+      "livroId": 14,
+      "inicio": 10,
+      "fim": 13
+    },
+    {
+      "data": "2027-03-30",
+      "referencia": "2 Crônicas 14-16",
+      "livroId": 14,
+      "inicio": 14,
+      "fim": 16
+    },
+    {
+      "data": "2027-03-31",
+      "referencia": "2 Crônicas 17-19",
+      "livroId": 14,
+      "inicio": 17,
+      "fim": 19
+    },
+    {
+      "data": "2027-04-01",
+      "referencia": "2 Crônicas 20-22",
+      "livroId": 14,
+      "inicio": 20,
+      "fim": 22
+    },
+    {
+      "data": "2027-04-02",
+      "referencia": "2 Crônicas 23-26",
+      "livroId": 14,
+      "inicio": 23,
+      "fim": 26
+    },
+    {
+      "data": "2027-04-03",
+      "referencia": "2 Crônicas 27-29",
+      "livroId": 14,
+      "inicio": 27,
+      "fim": 29
+    },
+    {
+      "data": "2027-04-04",
+      "referencia": "2 Crônicas 30-32",
+      "livroId": 14,
+      "inicio": 30,
+      "fim": 32
+    },
+    {
+      "data": "2027-04-05",
+      "referencia": "2 Crônicas 33-36",
+      "livroId": 14,
+      "inicio": 33,
+      "fim": 36
+    },
+    {
+      "data": "2027-04-06",
+      "referencia": "Esdras 1-3",
+      "livroId": 15,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-04-07",
+      "referencia": "Esdras 4-6",
+      "livroId": 15,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-04-08",
+      "referencia": "Esdras 7-10",
+      "livroId": 15,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-04-09",
+      "referencia": "Neemias 1-3",
+      "livroId": 16,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-04-10",
+      "referencia": "Neemias 4-6",
+      "livroId": 16,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-04-11",
+      "referencia": "Neemias 7-9",
+      "livroId": 16,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-04-12",
+      "referencia": "Neemias 10-13",
+      "livroId": 16,
+      "inicio": 10,
+      "fim": 13
+    },
+    {
+      "data": "2027-04-13",
+      "referencia": "Ester 1-3",
+      "livroId": 17,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-04-14",
+      "referencia": "Ester 4-6",
+      "livroId": 17,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-04-15",
+      "referencia": "Ester 7-10",
+      "livroId": 17,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-04-16",
+      "referencia": "Jó 1-3",
+      "livroId": 18,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-04-17",
+      "referencia": "Jó 4-7",
+      "livroId": 18,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-04-18",
+      "referencia": "Jó 8-10",
+      "livroId": 18,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-04-19",
+      "referencia": "Jó 11-14",
+      "livroId": 18,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-04-20",
+      "referencia": "Jó 15-17",
+      "livroId": 18,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2027-04-21",
+      "referencia": "Jó 18-21",
+      "livroId": 18,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2027-04-22",
+      "referencia": "Jó 22-24",
+      "livroId": 18,
+      "inicio": 22,
+      "fim": 24
+    },
+    {
+      "data": "2027-04-23",
+      "referencia": "Jó 25-28",
+      "livroId": 18,
+      "inicio": 25,
+      "fim": 28
+    },
+    {
+      "data": "2027-04-24",
+      "referencia": "Jó 29-31",
+      "livroId": 18,
+      "inicio": 29,
+      "fim": 31
+    },
+    {
+      "data": "2027-04-25",
+      "referencia": "Jó 32-35",
+      "livroId": 18,
+      "inicio": 32,
+      "fim": 35
+    },
+    {
+      "data": "2027-04-26",
+      "referencia": "Jó 36-38",
+      "livroId": 18,
+      "inicio": 36,
+      "fim": 38
+    },
+    {
+      "data": "2027-04-27",
+      "referencia": "Jó 39-42",
+      "livroId": 18,
+      "inicio": 39,
+      "fim": 42
+    },
+    {
+      "data": "2027-04-28",
+      "referencia": "Salmos 1-3",
+      "livroId": 19,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-04-29",
+      "referencia": "Salmos 4-7",
+      "livroId": 19,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-04-30",
+      "referencia": "Salmos 8-10",
+      "livroId": 19,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-05-01",
+      "referencia": "Salmos 11-14",
+      "livroId": 19,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-05-02",
+      "referencia": "Salmos 15-17",
+      "livroId": 19,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2027-05-03",
+      "referencia": "Salmos 18-21",
+      "livroId": 19,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2027-05-04",
+      "referencia": "Salmos 22-25",
+      "livroId": 19,
+      "inicio": 22,
+      "fim": 25
+    },
+    {
+      "data": "2027-05-05",
+      "referencia": "Salmos 26-28",
+      "livroId": 19,
+      "inicio": 26,
+      "fim": 28
+    },
+    {
+      "data": "2027-05-06",
+      "referencia": "Salmos 29-32",
+      "livroId": 19,
+      "inicio": 29,
+      "fim": 32
+    },
+    {
+      "data": "2027-05-07",
+      "referencia": "Salmos 33-35",
+      "livroId": 19,
+      "inicio": 33,
+      "fim": 35
+    },
+    {
+      "data": "2027-05-08",
+      "referencia": "Salmos 36-39",
+      "livroId": 19,
+      "inicio": 36,
+      "fim": 39
+    },
+    {
+      "data": "2027-05-09",
+      "referencia": "Salmos 40-42",
+      "livroId": 19,
+      "inicio": 40,
+      "fim": 42
+    },
+    {
+      "data": "2027-05-10",
+      "referencia": "Salmos 43-46",
+      "livroId": 19,
+      "inicio": 43,
+      "fim": 46
+    },
+    {
+      "data": "2027-05-11",
+      "referencia": "Salmos 47-50",
+      "livroId": 19,
+      "inicio": 47,
+      "fim": 50
+    },
+    {
+      "data": "2027-05-12",
+      "referencia": "Salmos 51-53",
+      "livroId": 19,
+      "inicio": 51,
+      "fim": 53
+    },
+    {
+      "data": "2027-05-13",
+      "referencia": "Salmos 54-57",
+      "livroId": 19,
+      "inicio": 54,
+      "fim": 57
+    },
+    {
+      "data": "2027-05-14",
+      "referencia": "Salmos 58-60",
+      "livroId": 19,
+      "inicio": 58,
+      "fim": 60
+    },
+    {
+      "data": "2027-05-15",
+      "referencia": "Salmos 61-64",
+      "livroId": 19,
+      "inicio": 61,
+      "fim": 64
+    },
+    {
+      "data": "2027-05-16",
+      "referencia": "Salmos 65-67",
+      "livroId": 19,
+      "inicio": 65,
+      "fim": 67
+    },
+    {
+      "data": "2027-05-17",
+      "referencia": "Salmos 68-71",
+      "livroId": 19,
+      "inicio": 68,
+      "fim": 71
+    },
+    {
+      "data": "2027-05-18",
+      "referencia": "Salmos 72-75",
+      "livroId": 19,
+      "inicio": 72,
+      "fim": 75
+    },
+    {
+      "data": "2027-05-19",
+      "referencia": "Salmos 76-78",
+      "livroId": 19,
+      "inicio": 76,
+      "fim": 78
+    },
+    {
+      "data": "2027-05-20",
+      "referencia": "Salmos 79-82",
+      "livroId": 19,
+      "inicio": 79,
+      "fim": 82
+    },
+    {
+      "data": "2027-05-21",
+      "referencia": "Salmos 83-85",
+      "livroId": 19,
+      "inicio": 83,
+      "fim": 85
+    },
+    {
+      "data": "2027-05-22",
+      "referencia": "Salmos 86-89",
+      "livroId": 19,
+      "inicio": 86,
+      "fim": 89
+    },
+    {
+      "data": "2027-05-23",
+      "referencia": "Salmos 90-92",
+      "livroId": 19,
+      "inicio": 90,
+      "fim": 92
+    },
+    {
+      "data": "2027-05-24",
+      "referencia": "Salmos 93-96",
+      "livroId": 19,
+      "inicio": 93,
+      "fim": 96
+    },
+    {
+      "data": "2027-05-25",
+      "referencia": "Salmos 97-100",
+      "livroId": 19,
+      "inicio": 97,
+      "fim": 100
+    },
+    {
+      "data": "2027-05-26",
+      "referencia": "Salmos 101-103",
+      "livroId": 19,
+      "inicio": 101,
+      "fim": 103
+    },
+    {
+      "data": "2027-05-27",
+      "referencia": "Salmos 104-107",
+      "livroId": 19,
+      "inicio": 104,
+      "fim": 107
+    },
+    {
+      "data": "2027-05-28",
+      "referencia": "Salmos 108-110",
+      "livroId": 19,
+      "inicio": 108,
+      "fim": 110
+    },
+    {
+      "data": "2027-05-29",
+      "referencia": "Salmos 111-114",
+      "livroId": 19,
+      "inicio": 111,
+      "fim": 114
+    },
+    {
+      "data": "2027-05-30",
+      "referencia": "Salmos 115-118",
+      "livroId": 19,
+      "inicio": 115,
+      "fim": 118
+    },
+    {
+      "data": "2027-05-31",
+      "referencia": "Salmos 119",
+      "livroId": 19,
+      "inicio": 119,
+      "fim": 119
+    },
+    {
+      "data": "2027-06-01",
+      "referencia": "Salmos 120-122",
+      "livroId": 19,
+      "inicio": 120,
+      "fim": 122
+    },
+    {
+      "data": "2027-06-02",
+      "referencia": "Salmos 123-125",
+      "livroId": 19,
+      "inicio": 123,
+      "fim": 125
+    },
+    {
+      "data": "2027-06-03",
+      "referencia": "Salmos 126-129",
+      "livroId": 19,
+      "inicio": 126,
+      "fim": 129
+    },
+    {
+      "data": "2027-06-04",
+      "referencia": "Salmos 130-132",
+      "livroId": 19,
+      "inicio": 130,
+      "fim": 132
+    },
+    {
+      "data": "2027-06-05",
+      "referencia": "Salmos 133-136",
+      "livroId": 19,
+      "inicio": 133,
+      "fim": 136
+    },
+    {
+      "data": "2027-06-06",
+      "referencia": "Salmos 137-139",
+      "livroId": 19,
+      "inicio": 137,
+      "fim": 139
+    },
+    {
+      "data": "2027-06-07",
+      "referencia": "Salmos 140-143",
+      "livroId": 19,
+      "inicio": 140,
+      "fim": 143
+    },
+    {
+      "data": "2027-06-08",
+      "referencia": "Salmos 144-146",
+      "livroId": 19,
+      "inicio": 144,
+      "fim": 146
+    },
+    {
+      "data": "2027-06-09",
+      "referencia": "Salmos 147-150",
+      "livroId": 19,
+      "inicio": 147,
+      "fim": 150
+    },
+    {
+      "data": "2027-06-10",
+      "referencia": "Provérbios 1-3",
+      "livroId": 20,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-06-11",
+      "referencia": "Provérbios 4-6",
+      "livroId": 20,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-06-12",
+      "referencia": "Provérbios 7-10",
+      "livroId": 20,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-06-13",
+      "referencia": "Provérbios 11-13",
+      "livroId": 20,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-06-14",
+      "referencia": "Provérbios 14-17",
+      "livroId": 20,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-06-15",
+      "referencia": "Provérbios 18-20",
+      "livroId": 20,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-06-16",
+      "referencia": "Provérbios 21-24",
+      "livroId": 20,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-06-17",
+      "referencia": "Provérbios 25-27",
+      "livroId": 20,
+      "inicio": 25,
+      "fim": 27
+    },
+    {
+      "data": "2027-06-18",
+      "referencia": "Provérbios 28-31",
+      "livroId": 20,
+      "inicio": 28,
+      "fim": 31
+    },
+    {
+      "data": "2027-06-19",
+      "referencia": "Eclesiastes 1-3",
+      "livroId": 21,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-06-20",
+      "referencia": "Eclesiastes 4-6",
+      "livroId": 21,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-06-21",
+      "referencia": "Eclesiastes 7-9",
+      "livroId": 21,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-06-22",
+      "referencia": "Eclesiastes 10-12",
+      "livroId": 21,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-06-23",
+      "referencia": "Cantares 1-2",
+      "livroId": 22,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-06-24",
+      "referencia": "Cantares 3-5",
+      "livroId": 22,
+      "inicio": 3,
+      "fim": 5
+    },
+    {
+      "data": "2027-06-25",
+      "referencia": "Cantares 6-8",
+      "livroId": 22,
+      "inicio": 6,
+      "fim": 8
+    },
+    {
+      "data": "2027-06-26",
+      "referencia": "Isaías 1-3",
+      "livroId": 23,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-06-27",
+      "referencia": "Isaías 4-6",
+      "livroId": 23,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-06-28",
+      "referencia": "Isaías 7-10",
+      "livroId": 23,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-06-29",
+      "referencia": "Isaías 11-13",
+      "livroId": 23,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-06-30",
+      "referencia": "Isaías 14-17",
+      "livroId": 23,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-07-01",
+      "referencia": "Isaías 18-20",
+      "livroId": 23,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-07-02",
+      "referencia": "Isaías 21-24",
+      "livroId": 23,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-07-03",
+      "referencia": "Isaías 25-27",
+      "livroId": 23,
+      "inicio": 25,
+      "fim": 27
+    },
+    {
+      "data": "2027-07-04",
+      "referencia": "Isaías 28-31",
+      "livroId": 23,
+      "inicio": 28,
+      "fim": 31
+    },
+    {
+      "data": "2027-07-05",
+      "referencia": "Isaías 32-34",
+      "livroId": 23,
+      "inicio": 32,
+      "fim": 34
+    },
+    {
+      "data": "2027-07-06",
+      "referencia": "Isaías 35-38",
+      "livroId": 23,
+      "inicio": 35,
+      "fim": 38
+    },
+    {
+      "data": "2027-07-07",
+      "referencia": "Isaías 39-41",
+      "livroId": 23,
+      "inicio": 39,
+      "fim": 41
+    },
+    {
+      "data": "2027-07-08",
+      "referencia": "Isaías 42-45",
+      "livroId": 23,
+      "inicio": 42,
+      "fim": 45
+    },
+    {
+      "data": "2027-07-09",
+      "referencia": "Isaías 46-48",
+      "livroId": 23,
+      "inicio": 46,
+      "fim": 48
+    },
+    {
+      "data": "2027-07-10",
+      "referencia": "Isaías 49-52",
+      "livroId": 23,
+      "inicio": 49,
+      "fim": 52
+    },
+    {
+      "data": "2027-07-11",
+      "referencia": "Isaías 53-55",
+      "livroId": 23,
+      "inicio": 53,
+      "fim": 55
+    },
+    {
+      "data": "2027-07-12",
+      "referencia": "Isaías 56-59",
+      "livroId": 23,
+      "inicio": 56,
+      "fim": 59
+    },
+    {
+      "data": "2027-07-13",
+      "referencia": "Isaías 60-62",
+      "livroId": 23,
+      "inicio": 60,
+      "fim": 62
+    },
+    {
+      "data": "2027-07-14",
+      "referencia": "Isaías 63-66",
+      "livroId": 23,
+      "inicio": 63,
+      "fim": 66
+    },
+    {
+      "data": "2027-07-15",
+      "referencia": "Jeremias 1-3",
+      "livroId": 24,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-07-16",
+      "referencia": "Jeremias 4-6",
+      "livroId": 24,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-07-17",
+      "referencia": "Jeremias 7-10",
+      "livroId": 24,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-07-18",
+      "referencia": "Jeremias 11-13",
+      "livroId": 24,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-07-19",
+      "referencia": "Jeremias 14-17",
+      "livroId": 24,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-07-20",
+      "referencia": "Jeremias 18-20",
+      "livroId": 24,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-07-21",
+      "referencia": "Jeremias 21-24",
+      "livroId": 24,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-07-22",
+      "referencia": "Jeremias 25-27",
+      "livroId": 24,
+      "inicio": 25,
+      "fim": 27
+    },
+    {
+      "data": "2027-07-23",
+      "referencia": "Jeremias 28-31",
+      "livroId": 24,
+      "inicio": 28,
+      "fim": 31
+    },
+    {
+      "data": "2027-07-24",
+      "referencia": "Jeremias 32-34",
+      "livroId": 24,
+      "inicio": 32,
+      "fim": 34
+    },
+    {
+      "data": "2027-07-25",
+      "referencia": "Jeremias 35-38",
+      "livroId": 24,
+      "inicio": 35,
+      "fim": 38
+    },
+    {
+      "data": "2027-07-26",
+      "referencia": "Jeremias 39-41",
+      "livroId": 24,
+      "inicio": 39,
+      "fim": 41
+    },
+    {
+      "data": "2027-07-27",
+      "referencia": "Jeremias 42-45",
+      "livroId": 24,
+      "inicio": 42,
+      "fim": 45
+    },
+    {
+      "data": "2027-07-28",
+      "referencia": "Jeremias 46-48",
+      "livroId": 24,
+      "inicio": 46,
+      "fim": 48
+    },
+    {
+      "data": "2027-07-29",
+      "referencia": "Jeremias 49-52",
+      "livroId": 24,
+      "inicio": 49,
+      "fim": 52
+    },
+    {
+      "data": "2027-07-30",
+      "referencia": "Lamentações 1-2",
+      "livroId": 25,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-07-31",
+      "referencia": "Lamentações 3-5",
+      "livroId": 25,
+      "inicio": 3,
+      "fim": 5
+    },
+    {
+      "data": "2027-08-01",
+      "referencia": "Ezequiel 1-3",
+      "livroId": 26,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-08-02",
+      "referencia": "Ezequiel 4-6",
+      "livroId": 26,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-08-03",
+      "referencia": "Ezequiel 7-10",
+      "livroId": 26,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-08-04",
+      "referencia": "Ezequiel 11-13",
+      "livroId": 26,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-08-05",
+      "referencia": "Ezequiel 14-17",
+      "livroId": 26,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-08-06",
+      "referencia": "Ezequiel 18-20",
+      "livroId": 26,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-08-07",
+      "referencia": "Ezequiel 21-24",
+      "livroId": 26,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-08-08",
+      "referencia": "Ezequiel 25-27",
+      "livroId": 26,
+      "inicio": 25,
+      "fim": 27
+    },
+    {
+      "data": "2027-08-09",
+      "referencia": "Ezequiel 28-30",
+      "livroId": 26,
+      "inicio": 28,
+      "fim": 30
+    },
+    {
+      "data": "2027-08-10",
+      "referencia": "Ezequiel 31-34",
+      "livroId": 26,
+      "inicio": 31,
+      "fim": 34
+    },
+    {
+      "data": "2027-08-11",
+      "referencia": "Ezequiel 35-37",
+      "livroId": 26,
+      "inicio": 35,
+      "fim": 37
+    },
+    {
+      "data": "2027-08-12",
+      "referencia": "Ezequiel 38-41",
+      "livroId": 26,
+      "inicio": 38,
+      "fim": 41
+    },
+    {
+      "data": "2027-08-13",
+      "referencia": "Ezequiel 42-44",
+      "livroId": 26,
+      "inicio": 42,
+      "fim": 44
+    },
+    {
+      "data": "2027-08-14",
+      "referencia": "Ezequiel 45-48",
+      "livroId": 26,
+      "inicio": 45,
+      "fim": 48
+    },
+    {
+      "data": "2027-08-15",
+      "referencia": "Daniel 1-3",
+      "livroId": 27,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-08-16",
+      "referencia": "Daniel 4-6",
+      "livroId": 27,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-08-17",
+      "referencia": "Daniel 7-9",
+      "livroId": 27,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-08-18",
+      "referencia": "Daniel 10-12",
+      "livroId": 27,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-08-19",
+      "referencia": "Oséias 1-3",
+      "livroId": 28,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-08-20",
+      "referencia": "Oséias 4-7",
+      "livroId": 28,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-08-21",
+      "referencia": "Oséias 8-10",
+      "livroId": 28,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-08-22",
+      "referencia": "Oséias 11-14",
+      "livroId": 28,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-08-23",
+      "referencia": "Joel 1-3",
+      "livroId": 29,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-08-24",
+      "referencia": "Amós 1-3",
+      "livroId": 30,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-08-25",
+      "referencia": "Amós 4-6",
+      "livroId": 30,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-08-26",
+      "referencia": "Amós 7-9",
+      "livroId": 30,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-08-27",
+      "referencia": "Obadias 1",
+      "livroId": 31,
+      "inicio": 1,
+      "fim": 1
+    },
+    {
+      "data": "2027-08-28",
+      "referencia": "Jonas 1-2",
+      "livroId": 32,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-08-29",
+      "referencia": "Jonas 3-4",
+      "livroId": 32,
+      "inicio": 3,
+      "fim": 4
+    },
+    {
+      "data": "2027-08-30",
+      "referencia": "Miquéias 1-3",
+      "livroId": 33,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-08-31",
+      "referencia": "Miquéias 4-7",
+      "livroId": 33,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-09-01",
+      "referencia": "Naum 1-3",
+      "livroId": 34,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-09-02",
+      "referencia": "Habacuque 1-3",
+      "livroId": 35,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-09-03",
+      "referencia": "Sofonias 1-3",
+      "livroId": 36,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-09-04",
+      "referencia": "Ageu 1-2",
+      "livroId": 37,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-09-05",
+      "referencia": "Zacarias 1-3",
+      "livroId": 38,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-09-06",
+      "referencia": "Zacarias 4-7",
+      "livroId": 38,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-09-07",
+      "referencia": "Zacarias 8-10",
+      "livroId": 38,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-09-08",
+      "referencia": "Zacarias 11-14",
+      "livroId": 38,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-09-09",
+      "referencia": "Malaquias 1-2",
+      "livroId": 39,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-09-10",
+      "referencia": "Malaquias 3-4",
+      "livroId": 39,
+      "inicio": 3,
+      "fim": 4
+    },
+    {
+      "data": "2027-09-11",
+      "referencia": "Mateus 1-3",
+      "livroId": 40,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-09-12",
+      "referencia": "Mateus 4-7",
+      "livroId": 40,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-09-13",
+      "referencia": "Mateus 8-10",
+      "livroId": 40,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-09-14",
+      "referencia": "Mateus 11-14",
+      "livroId": 40,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-09-15",
+      "referencia": "Mateus 15-17",
+      "livroId": 40,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2027-09-16",
+      "referencia": "Mateus 18-21",
+      "livroId": 40,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2027-09-17",
+      "referencia": "Mateus 22-24",
+      "livroId": 40,
+      "inicio": 22,
+      "fim": 24
+    },
+    {
+      "data": "2027-09-18",
+      "referencia": "Mateus 25-28",
+      "livroId": 40,
+      "inicio": 25,
+      "fim": 28
+    },
+    {
+      "data": "2027-09-19",
+      "referencia": "Marcos 1-3",
+      "livroId": 41,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-09-20",
+      "referencia": "Marcos 4-6",
+      "livroId": 41,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-09-21",
+      "referencia": "Marcos 7-9",
+      "livroId": 41,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-09-22",
+      "referencia": "Marcos 10-12",
+      "livroId": 41,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-09-23",
+      "referencia": "Marcos 13-16",
+      "livroId": 41,
+      "inicio": 13,
+      "fim": 16
+    },
+    {
+      "data": "2027-09-24",
+      "referencia": "Lucas 1-3",
+      "livroId": 42,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-09-25",
+      "referencia": "Lucas 4-6",
+      "livroId": 42,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-09-26",
+      "referencia": "Lucas 7-10",
+      "livroId": 42,
+      "inicio": 7,
+      "fim": 10
+    },
+    {
+      "data": "2027-09-27",
+      "referencia": "Lucas 11-13",
+      "livroId": 42,
+      "inicio": 11,
+      "fim": 13
+    },
+    {
+      "data": "2027-09-28",
+      "referencia": "Lucas 14-17",
+      "livroId": 42,
+      "inicio": 14,
+      "fim": 17
+    },
+    {
+      "data": "2027-09-29",
+      "referencia": "Lucas 18-20",
+      "livroId": 42,
+      "inicio": 18,
+      "fim": 20
+    },
+    {
+      "data": "2027-09-30",
+      "referencia": "Lucas 21-24",
+      "livroId": 42,
+      "inicio": 21,
+      "fim": 24
+    },
+    {
+      "data": "2027-10-01",
+      "referencia": "João 1-3",
+      "livroId": 43,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-10-02",
+      "referencia": "João 4-7",
+      "livroId": 43,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-10-03",
+      "referencia": "João 8-10",
+      "livroId": 43,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-10-04",
+      "referencia": "João 11-14",
+      "livroId": 43,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-10-05",
+      "referencia": "João 15-17",
+      "livroId": 43,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2027-10-06",
+      "referencia": "João 18-21",
+      "livroId": 43,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2027-10-07",
+      "referencia": "Atos 1-3",
+      "livroId": 44,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-10-08",
+      "referencia": "Atos 4-7",
+      "livroId": 44,
+      "inicio": 4,
+      "fim": 7
+    },
+    {
+      "data": "2027-10-09",
+      "referencia": "Atos 8-10",
+      "livroId": 44,
+      "inicio": 8,
+      "fim": 10
+    },
+    {
+      "data": "2027-10-10",
+      "referencia": "Atos 11-14",
+      "livroId": 44,
+      "inicio": 11,
+      "fim": 14
+    },
+    {
+      "data": "2027-10-11",
+      "referencia": "Atos 15-17",
+      "livroId": 44,
+      "inicio": 15,
+      "fim": 17
+    },
+    {
+      "data": "2027-10-12",
+      "referencia": "Atos 18-21",
+      "livroId": 44,
+      "inicio": 18,
+      "fim": 21
+    },
+    {
+      "data": "2027-10-13",
+      "referencia": "Atos 22-24",
+      "livroId": 44,
+      "inicio": 22,
+      "fim": 24
+    },
+    {
+      "data": "2027-10-14",
+      "referencia": "Atos 25-28",
+      "livroId": 44,
+      "inicio": 25,
+      "fim": 28
+    },
+    {
+      "data": "2027-10-15",
+      "referencia": "Romanos 1-3",
+      "livroId": 45,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-10-16",
+      "referencia": "Romanos 4-6",
+      "livroId": 45,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-10-17",
+      "referencia": "Romanos 7-9",
+      "livroId": 45,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-10-18",
+      "referencia": "Romanos 10-12",
+      "livroId": 45,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-10-19",
+      "referencia": "Romanos 13-16",
+      "livroId": 45,
+      "inicio": 13,
+      "fim": 16
+    },
+    {
+      "data": "2027-10-20",
+      "referencia": "1 Coríntios 1-3",
+      "livroId": 46,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-10-21",
+      "referencia": "1 Coríntios 4-6",
+      "livroId": 46,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-10-22",
+      "referencia": "1 Coríntios 7-9",
+      "livroId": 46,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-10-23",
+      "referencia": "1 Coríntios 10-12",
+      "livroId": 46,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-10-24",
+      "referencia": "1 Coríntios 13-16",
+      "livroId": 46,
+      "inicio": 13,
+      "fim": 16
+    },
+    {
+      "data": "2027-10-25",
+      "referencia": "2 Coríntios 1-3",
+      "livroId": 47,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-10-26",
+      "referencia": "2 Coríntios 4-6",
+      "livroId": 47,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-10-27",
+      "referencia": "2 Coríntios 7-9",
+      "livroId": 47,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-10-28",
+      "referencia": "2 Coríntios 10-13",
+      "livroId": 47,
+      "inicio": 10,
+      "fim": 13
+    },
+    {
+      "data": "2027-10-29",
+      "referencia": "Gálatas 1-3",
+      "livroId": 48,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-10-30",
+      "referencia": "Gálatas 4-6",
+      "livroId": 48,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-10-31",
+      "referencia": "Efésios 1-3",
+      "livroId": 49,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-11-01",
+      "referencia": "Efésios 4-6",
+      "livroId": 49,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-11-02",
+      "referencia": "Filipenses 1-2",
+      "livroId": 50,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-11-03",
+      "referencia": "Filipenses 3-4",
+      "livroId": 50,
+      "inicio": 3,
+      "fim": 4
+    },
+    {
+      "data": "2027-11-04",
+      "referencia": "Colossenses 1-2",
+      "livroId": 51,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-11-05",
+      "referencia": "Colossenses 3-4",
+      "livroId": 51,
+      "inicio": 3,
+      "fim": 4
+    },
+    {
+      "data": "2027-11-06",
+      "referencia": "1 Tessalonicenses 1-2",
+      "livroId": 52,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-11-07",
+      "referencia": "1 Tessalonicenses 3-5",
+      "livroId": 52,
+      "inicio": 3,
+      "fim": 5
+    },
+    {
+      "data": "2027-11-08",
+      "referencia": "2 Tessalonicenses 1-3",
+      "livroId": 53,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-11-09",
+      "referencia": "1 Timóteo 1-3",
+      "livroId": 54,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-11-10",
+      "referencia": "1 Timóteo 4-6",
+      "livroId": 54,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-11-11",
+      "referencia": "2 Timóteo 1-2",
+      "livroId": 55,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-11-12",
+      "referencia": "2 Timóteo 3-4",
+      "livroId": 55,
+      "inicio": 3,
+      "fim": 4
+    },
+    {
+      "data": "2027-11-13",
+      "referencia": "Tito 1-3",
+      "livroId": 56,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-11-14",
+      "referencia": "Filemom 1",
+      "livroId": 57,
+      "inicio": 1,
+      "fim": 1
+    },
+    {
+      "data": "2027-11-15",
+      "referencia": "Hebreus 1-3",
+      "livroId": 58,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-11-16",
+      "referencia": "Hebreus 4-6",
+      "livroId": 58,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-11-17",
+      "referencia": "Hebreus 7-9",
+      "livroId": 58,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-11-18",
+      "referencia": "Hebreus 10-13",
+      "livroId": 58,
+      "inicio": 10,
+      "fim": 13
+    },
+    {
+      "data": "2027-11-19",
+      "referencia": "Tiago 1-2",
+      "livroId": 59,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-11-20",
+      "referencia": "Tiago 3-5",
+      "livroId": 59,
+      "inicio": 3,
+      "fim": 5
+    },
+    {
+      "data": "2027-11-21",
+      "referencia": "1 Pedro 1-2",
+      "livroId": 60,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-11-22",
+      "referencia": "1 Pedro 3-5",
+      "livroId": 60,
+      "inicio": 3,
+      "fim": 5
+    },
+    {
+      "data": "2027-11-23",
+      "referencia": "2 Pedro 1-3",
+      "livroId": 61,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-11-24",
+      "referencia": "1 João 1-2",
+      "livroId": 62,
+      "inicio": 1,
+      "fim": 2
+    },
+    {
+      "data": "2027-11-25",
+      "referencia": "1 João 3-5",
+      "livroId": 62,
+      "inicio": 3,
+      "fim": 5
+    },
+    {
+      "data": "2027-11-26",
+      "referencia": "2 João 1",
+      "livroId": 63,
+      "inicio": 1,
+      "fim": 1
+    },
+    {
+      "data": "2027-11-27",
+      "referencia": "3 João 1",
+      "livroId": 64,
+      "inicio": 1,
+      "fim": 1
+    },
+    {
+      "data": "2027-11-28",
+      "referencia": "Judas 1",
+      "livroId": 65,
+      "inicio": 1,
+      "fim": 1
+    },
+    {
+      "data": "2027-11-29",
+      "referencia": "Apocalipse 1-3",
+      "livroId": 66,
+      "inicio": 1,
+      "fim": 3
+    },
+    {
+      "data": "2027-11-30",
+      "referencia": "Apocalipse 4-6",
+      "livroId": 66,
+      "inicio": 4,
+      "fim": 6
+    },
+    {
+      "data": "2027-12-01",
+      "referencia": "Apocalipse 7-9",
+      "livroId": 66,
+      "inicio": 7,
+      "fim": 9
+    },
+    {
+      "data": "2027-12-02",
+      "referencia": "Apocalipse 10-12",
+      "livroId": 66,
+      "inicio": 10,
+      "fim": 12
+    },
+    {
+      "data": "2027-12-03",
+      "referencia": "Apocalipse 13-15",
+      "livroId": 66,
+      "inicio": 13,
+      "fim": 15
+    },
+    {
+      "data": "2027-12-04",
+      "referencia": "Apocalipse 16-18",
+      "livroId": 66,
+      "inicio": 16,
+      "fim": 18
+    },
+    {
+      "data": "2027-12-05",
+      "referencia": "Apocalipse 19-22",
+      "livroId": 66,
+      "inicio": 19,
+      "fim": 22
+    }
+  ]
+}

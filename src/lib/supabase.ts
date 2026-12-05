@@ -1,7 +1,7 @@
 ﻿import { createClient } from '@supabase/supabase-js';
 import { withRetry, CircuitBreaker } from './retry';
 import { buildDnaGeracaoRecords } from './dna-processing';
-import { passagemDoPlanoAnual } from './plano-anual';
+import { PLANO_ANUAL, passagemDoPlanoAnual } from './plano-anual';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -102,6 +102,7 @@ export async function getPayloadDoDia(dataPreferida: string): Promise<{
     error: string | null;
     usouDataAlternativa: boolean;
 }> {
+    if (dataPreferida > PLANO_ANUAL.fim) return { data: null, error: 'Ciclo anual concluído.', usouDataAlternativa: false };
     console.log('📅 [PAYLOAD] Buscando da FONTE UNIFICADA (Storage) para:', dataPreferida);
 
     try {
@@ -842,7 +843,7 @@ function passagemGuardadaNoAparelho(data: string): PassagemSecao6 | null {
  */
 export async function getPassagemFromStorage(dataPreferida: string): Promise<PassagemSecao6 | null> {
     const novoPlano = passagemDoPlanoAnual(dataPreferida);
-    if (novoPlano) return novoPlano;
+    if (novoPlano || dataPreferida > PLANO_ANUAL.fim) return novoPlano;
     console.log(`📦 [STORAGE] Buscando SECAO6.TXT para data: ${dataPreferida}`);
 
     try {
@@ -1108,7 +1109,7 @@ import { getPassagemDoDia } from './secao6';
 
 export async function getPassagemUnificada(dataPreferida: string): Promise<PassagemSecao6 | null> {
     const novoPlano = passagemDoPlanoAnual(dataPreferida);
-    if (novoPlano) return novoPlano;
+    if (novoPlano || dataPreferida > PLANO_ANUAL.fim) return novoPlano;
     // 0. Sem internet: o calendário guardado no aparelho responde na hora
     //    (antes o app esperava a rede falhar duas vezes e ficava sem leitura).
     const semRede = typeof navigator !== 'undefined' && navigator.onLine === false;
