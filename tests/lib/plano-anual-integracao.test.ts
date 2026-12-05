@@ -21,7 +21,7 @@ describe('regressões da revisão independente', () => {
  });
  it('calendário empacotado na Edge é idêntico e não volta ao ciclo anterior', () => {
   expect(readFileSync('supabase/functions/execute/plano-livro-a-livro.json')).toEqual(readFileSync('public/plano-livro-a-livro.json'));
-  expect(diaDoPlanoAnual('2027-12-06')).toBeNull();
-  expect(datasDoCicloAnual(['2026-12-05','2027-12-05'],'2027-12-06')).toEqual(['2027-12-05']);
+  expect(diaDoPlanoAnual('2027-12-05')).toBeNull();
+  expect(datasDoCicloAnual(['2026-12-04','2027-12-04'],'2027-12-05')).toEqual(['2027-12-04']);
  });
 });

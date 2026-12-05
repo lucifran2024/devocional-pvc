@@ -18,11 +18,14 @@ describe('plano anual livro a livro', () => {
             expect([parsed?.livroId, parsed?.capituloInicio, parsed?.capituloFim], d.referencia).toEqual([d.livroId, d.inicio, d.fim]);
         });
         expect(passagemDoPlanoAnual(PLANO_ANUAL.inicio)?.referencia).toBe('Gênesis 1-3');
-        expect(diaDoPlanoAnual('2026-12-05')).toBeNull();
+        expect(PLANO_ANUAL.inicio).toBe('2026-12-05');
+        expect(PLANO_ANUAL.fim).toBe('2027-12-04');
+        expect(diaDoPlanoAnual('2026-12-06')?.referencia).toBe('Gênesis 4-7');
+        expect(diaDoPlanoAnual('2026-12-04')).toBeNull();
     });
     it('filtra progresso do ciclo sem remover histórico',()=>{
-        const historico=['2026-12-05','2026-12-06','2027-12-05'];
-        expect(datasDoCicloAnual(historico,'2026-12-06')).toEqual(historico.slice(1));
+        const historico=['2026-12-04','2026-12-05','2027-12-04'];
+        expect(datasDoCicloAnual(historico,'2026-12-05')).toEqual(historico.slice(1));
         expect(historico).toHaveLength(3);
     });
 });
