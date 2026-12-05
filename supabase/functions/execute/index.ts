@@ -1,4 +1,10 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import planoAnual from '../../../public/plano-livro-a-livro.json' with { type: 'json' };
+const referenciasPlanoAnual = new Map(planoAnual.dias.map(d => [d.data, d.referencia]));
+function referenciaAnual(data: unknown): string {
+  return typeof data === 'string' ? referenciasPlanoAnual.get(data) || '' : '';
+}
+
 // RAG REMOVIDO - Agora baixamos o arquivo INTEIRO para evitar fragmentação
 import { BIBLE_TOOLS_DEFINITION, consultarVersiculo } from './bible-tools.ts';
 import { RSS_TOOLS_DEFINITION, consultarRSS } from './rss-tools.ts';
@@ -1275,9 +1281,10 @@ EM VEZ DISSO, busque **ANGULAÇÕES ESPECÍFICAS** que você detecta no DNA, por
       if (filtros?.usarPassagemDia) {
         console.log('📖 [PASSAGEM] Buscando passagem do dia (UNIFICADO)...');
         const dataAlvo = data || new Date().toISOString().split('T')[0];
+        passagemRef = referenciaAnual(dataAlvo);
 
         // FONTE 1: Tentar Storage (SECAO6.TXT) - SSOT
-        try {
+        if (!passagemRef) try {
           const { data: secao6File, error: secao6Err } = await supabase.storage
             .from('pvc')
             .download('secao6/SECAO6.TXT');
@@ -1680,9 +1687,10 @@ O milagre é agora.
       if (usarPassagemDia) {
         console.log('📖 [PASSAGEM ESTILO] Buscando passagem do dia (UNIFICADO)...');
         const dataAlvo = data || new Date().toISOString().split('T')[0];
+        passagemRef = referenciaAnual(dataAlvo);
 
         // FONTE 1: Tentar Storage (SECAO6.TXT) - SSOT
-        try {
+        if (!passagemRef) try {
           const { data: secao6File, error: secao6Err } = await supabase.storage
             .from('pvc')
             .download('secao6/SECAO6.TXT');
@@ -2614,8 +2622,9 @@ Escolha de 2 a 5 versículos-chave (nunca mais que 5, nunca menos que 2).
       }
 
       // Usar mesmos campos que outros modos
-      const passagemRef = payloadDia?.passagem_do_dia || payloadDia?.passagem || "Passagem não encontrada";
-      const passagemTexto = payloadDia?.texto || "";
+      const refAnual = referenciaAnual(dataAlvo);
+      const passagemRef = refAnual || payloadDia?.passagem_do_dia || payloadDia?.passagem || "Passagem não encontrada";
+      const passagemTexto = refAnual ? "" : (payloadDia?.texto || "");
 
       // 1.1 BUSCAR FAVORITAS (CRÍTICO PARA MODO HÍBRIDO)
       const { data: favoritas } = await supabase
@@ -2789,8 +2798,9 @@ Gere as 10 mensagens agora:
           .eq("data", data)
           .maybeSingle();
 
-        passagemRef = payloadDia?.passagem_do_dia || payloadDia?.passagem || "";
-        passagemTexto = payloadDia?.texto || "";
+        const refAnual = referenciaAnual(data);
+        passagemRef = refAnual || payloadDia?.passagem_do_dia || payloadDia?.passagem || "";
+        passagemTexto = refAnual ? "" : (payloadDia?.texto || "");
       }
 
       // 3. Buscar Histórico Recente (Anti-Repetição)
@@ -3183,13 +3193,20 @@ REGRAS FINAIS DE NUANCE:
 
     // 4. Buscar LEITURA (Usando a VIEW para evitar erro de nome de coluna)
     // Se não achar o dia 07, vai dar erro aqui.
-    const { data: payload, error: payloadErr } = await supabase
+    const { data: payloadLegado, error: payloadErr } = await supabase
       .from("payload_do_dia")
       .select("*")
       .eq("data", data)
       .maybeSingle(); // Usa maybeSingle para não quebrar se vier vazio, tratamos abaixo
 
-    if (payloadErr) {
+    const refAnual = referenciaAnual(data);
+    const payload = refAnual ? {
+      ...payloadLegado, data, passagem_do_dia: refAnual,
+      arquetipo: payloadLegado?.arquetipo || 'Leitura do Dia',
+      voice_nome: payloadLegado?.voice_nome || 'Leitura do Dia',
+      voice_descricao: payloadLegado?.voice_descricao || 'Guia da leitura de hoje',
+    } : payloadLegado;
+    if (payloadErr && !refAnual) {
       console.error("Erro no Banco (View):", payloadErr);
       throw new Error(`Erro ao ler view: ${payloadErr.message}`);
     }
@@ -3280,7 +3297,7 @@ REGRAS FINAIS DE NUANCE:
 
     // Preparar contexto extra
     let deepContext = "";
-    if (deepData) {
+    if (deepData && !refAnual) {
       if (deepData.lexico_do_dia && Array.isArray(deepData.lexico_do_dia)) {
         deepContext += `\n\n### LÉXICO CHAVE (Palavras Essenciais):\nUtilize estas palavras ou conceitos chave para ancorar o texto:\n${deepData.lexico_do_dia.join(", ")}.`;
       }

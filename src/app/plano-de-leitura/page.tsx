@@ -1143,7 +1143,7 @@ function PlanoLeituraContent() {
 
     const handleToggleLido = async () => {
         const alvo = passagem?.data;
-        if (marcandoLeitura || !alvo) return;
+        if (marcandoLeitura || !alvo || !bibleData || carregandoTexto || bibleData.capitulosFaltantes?.length) return;
         const totalPartes = getTotalPartesLeitura();
         const parte = Math.min(Math.max(currentPage, 1), totalPartes);
         const jaLida = parteEstaLida(parte);
@@ -1213,6 +1213,8 @@ function PlanoLeituraContent() {
         const escolhida = versaoValida(codigo).codigo;
         salvarVersaoPlano(escolhida);
         setVersiculosPaginaAtual([]);
+        setVersiculosChave(new Map());
+        chaveDisparadoRef.current = null;
         setBibleData(null);
         setExplicacaoTestamento(null);
         setErroExplicacao(false);
@@ -2169,7 +2171,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
     // em que não der para ler tudo (03/10/2026). Fica guardada no servidor para
     // todos; aqui, o mesmo pedido em andamento não é repetido.
     const buscarExplicacaoTestamento = (testamento: Testamento): { referencia: string; pendente: Promise<string> } | null => {
-        if (!passagem || !bibleData) return null;
+        if (!passagem || !bibleData || carregandoTexto || bibleData.capitulosFaltantes?.length) return null;
         const grupos = getCapitulosAgrupados();
         const pedido = montarPedidoTestamento(grupos, testamento, livroInfoAtual.nome);
         if (!pedido) return null;
@@ -2870,7 +2872,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                                         onContinuar={() => submitMessage('Continuar')}
                                         onExplicar={handleExplicar}
                                         marcacao={!isPlanoMode && passagem.data
-                                            ? { lida: parteEstaLida(parteUI), carregando: marcandoLeitura, onAlternar: handleToggleLido }
+                                            ? { lida: parteEstaLida(parteUI), carregando: marcandoLeitura || carregandoTexto || Boolean(bibleData.capitulosFaltantes?.length), onAlternar: handleToggleLido }
                                             : null}
                                         anual={!isPlanoMode && progressoAnual
                                             ? { lidos: progressoAnual.lidos, total: progressoAnual.total, pct: progressoAnual.pct }

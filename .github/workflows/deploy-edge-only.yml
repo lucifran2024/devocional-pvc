@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "supabase/functions/execute/**"
+      - "public/plano-livro-a-livro.json"
       - "supabase/functions/transcrever-social/**"
       - "supabase/functions/transcrever-youtube/**"
       - ".github/workflows/deploy-edge-only.yml"
