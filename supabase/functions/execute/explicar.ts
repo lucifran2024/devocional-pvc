@@ -197,18 +197,19 @@ export function descreverContexto(contexto?: ContextoParte | null): string {
     return linhas.length ? linhas.join('\n') : '- (sem dados extras do app)';
 }
 
-export function montarPromptExplicar({ referencia, versiculos, quantidade, contexto, maxPalavras }: {
+export function montarPromptExplicar({ referencia, versiculos, quantidade, contexto, maxPalavras, versao = 'NTLH' }: {
     referencia: string;
     parte?: number;
     versiculos: string;
     quantidade: number;
     contexto?: ContextoParte | null;
     maxPalavras: number;
+    versao?: string;
 }): string {
     return `
 # EXPLICAR O TRECHO QUE A PESSOA ACABOU DE LER
 
-Você é um professor de Bíblia experiente e acolhedor. A pessoa lê a Bíblia inteira num plano anual e acabou de ler o trecho abaixo na NTLH. Ajude-a a APRENDER: entender o que leu, saber onde isso se encaixa na Bíblia e guardar o essencial.
+Você é um professor de Bíblia experiente e acolhedor. A pessoa lê a Bíblia inteira num plano anual e acabou de ler o trecho abaixo na ${versao}. Ajude-a a APRENDER: entender o que leu, saber onde isso se encaixa na Bíblia e guardar o essencial.
 
 ## O TRECHO: ${referencia} (${quantidade} ${quantidade === 1 ? 'versículo' : 'versículos'})
 ${versiculos}
@@ -306,7 +307,7 @@ export function descreverContextoTestamento(contexto?: ContextoTestamento | null
     return linhas.length ? linhas.join('\n') : '- (sem dados extras do app)';
 }
 
-export function montarPromptExplicarTestamento({ testamento, referencia, versiculos, capitulos, quantidade, contexto, maxPalavras }: {
+export function montarPromptExplicarTestamento({ testamento, referencia, versiculos, capitulos, quantidade, contexto, maxPalavras, versao = 'NTLH', passagemUnica = false }: {
     testamento: string;
     referencia: string;
     versiculos: string;
@@ -314,11 +315,13 @@ export function montarPromptExplicarTestamento({ testamento, referencia, versicu
     quantidade: number;
     contexto?: ContextoTestamento | null;
     maxPalavras: number;
+    versao?: string;
+    passagemUnica?: boolean;
 }): string {
     return `
-# EXPLICAR A LEITURA DE HOJE DO ${testamento.toUpperCase()} TESTAMENTO
+# EXPLICAR A LEITURA DE HOJE${passagemUnica ? '' : ` DO ${testamento.toUpperCase()} TESTAMENTO`}
 
-Você é um professor de Bíblia experiente e acolhedor. A pessoa lê a Bíblia inteira num plano anual e hoje não tem tempo de ler toda esta parte na NTLH: esta explicação vai ser a leitura dela. Ao terminar, ela precisa saber o que acontece ou o que é dito em CADA capítulo, entender o sentido e guardar o essencial.
+Você é um professor de Bíblia experiente e acolhedor. A pessoa lê a Bíblia inteira num plano anual e hoje não tem tempo de ler toda esta parte na ${versao}: esta explicação vai ser a leitura dela. Ao terminar, ela precisa saber o que acontece ou o que é dito em CADA capítulo, entender o sentido e guardar o essencial.
 
 ## A LEITURA: ${referencia} (${capitulos} ${capitulos === 1 ? 'capítulo' : 'capítulos'}, ${quantidade} versículos)
 ${versiculos}
@@ -371,11 +374,11 @@ const REGRAS_DOS_ESTUDOS = `- Fiel à leitura: nada que o texto não diga; não 
 - Linguagem simples e calorosa, frases curtas, sem emoji, sem linguagem de coach ("destrave", "tome posse"), sem julgamento.
 - Títulos em negrito, como acima; não use # nem ##; não fale do pedido ou do formato.`;
 
-export function montarPromptMeditar({ referencia, versiculos }: { referencia: string; versiculos: string }): string {
+export function montarPromptMeditar({ referencia, versiculos, versao = 'NTLH' }: { referencia: string; versiculos: string; versao?: string }): string {
     return `
 # MEDITAR NA LEITURA DE HOJE
 
-Você é um pastor experiente e acolhedor ajudando alguém a deixar a leitura de hoje, na NTLH, falar com a vida dela. Nada de autoajuda nem frase de efeito: tudo nasce do texto.
+Você é um pastor experiente e acolhedor ajudando alguém a deixar a leitura de hoje, na ${versao}, falar com a vida dela. Nada de autoajuda nem frase de efeito: tudo nasce do texto.
 
 ## A LEITURA DE HOJE: ${referencia}
 ${versiculos}
@@ -393,11 +396,11 @@ ${REGRAS_DOS_ESTUDOS}
 `;
 }
 
-export function montarPromptFixar({ referencia, versiculos }: { referencia: string; versiculos: string }): string {
+export function montarPromptFixar({ referencia, versiculos, versao = 'NTLH' }: { referencia: string; versiculos: string; versao?: string }): string {
     return `
 # FIXAR A LEITURA DE HOJE EM 1 MINUTO
 
-Você é um professor que ajuda a pessoa a LEMBRAR o que leu hoje na NTLH.
+Você é um professor que ajuda a pessoa a LEMBRAR o que leu hoje na ${versao}.
 
 ## A LEITURA DE HOJE: ${referencia}
 ${versiculos}

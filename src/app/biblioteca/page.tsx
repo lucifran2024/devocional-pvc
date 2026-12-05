@@ -17,6 +17,7 @@ import { getPericopes } from '@/lib/bible-pericopes';
 import { OfflineManager } from './components/OfflineManager';
 import { BibliaReadingAlignControls } from './components/BibliaReadingAlignControls';
 import { useOfflineInteractions } from './hooks/useOfflineInteractions';
+import { VERSOES_BIBLIA } from '@/lib/versoes-biblia';
 import { BibleAudioPlayer } from '@/components/BibleAudioPlayer';
 import {
     BIBLIA_READING_ALIGN_KEY,
@@ -267,18 +268,7 @@ const COR_BORDA: Record<string, string> = {
 };
 
 // Versões da Bíblia disponíveis (API bolls.life)
-const VERSOES_BIBLIA = [
-    { codigo: 'NTLH', nome: 'NTLH', nomeCompleto: 'Nova Tradução na Linguagem de Hoje' },
-    { codigo: 'NVIPT', nome: 'NVI', nomeCompleto: 'Nova Versão Internacional' },
-    { codigo: 'ARA', nome: 'ARA', nomeCompleto: 'Almeida Revista e Atualizada' },
-    { codigo: 'NAA', nome: 'NAA', nomeCompleto: 'Nova Almeida Atualizada' },
-    { codigo: 'NVT', nome: 'NVT', nomeCompleto: 'Nova Versão Transformadora' },
-    { codigo: 'KJA', nome: 'KJA', nomeCompleto: 'King James Atualizada' },
-    { codigo: 'ARC09', nome: 'ARC', nomeCompleto: 'Almeida Revista e Corrigida' },
-    { codigo: 'ACF11', nome: 'ACF', nomeCompleto: 'Almeida Corrigida Fiel' },
-    { codigo: 'ALM21', nome: 'A21', nomeCompleto: 'Almeida Século 21' },
-    { codigo: 'MENS', nome: 'MSG', nomeCompleto: 'A Mensagem' },
-];
+
 
 // Configuração de tamanho de fonte
 const FONT_SIZES = [
@@ -3050,7 +3040,8 @@ function BibliotecaPage() {
 
                     {/* Narração do capítulo (Azure; voz do aparelho sem internet) */}
                     <BibleAudioPlayer
-                        key={`${livroAtual.abrev}-${capituloAtual}`}
+                        key={`${livroAtual.abrev}-${capituloAtual}-${versaoBiblia.codigo}`}
+                        versao={versaoBiblia.nome}
                         versiculos={versiculos}
                         capitulo={capituloAtual}
                         livroId={LIVRO_PARA_ID[livroAtual.abrev] || 1}

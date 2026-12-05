@@ -3,6 +3,7 @@
 // ===========================================
 
 import { getCachedChapter, cacheChapter } from '@/lib/bible-db';
+import { versaoValida } from '@/lib/versoes-biblia';
 
 export interface Versiculo {
     verse: number;
@@ -189,13 +190,13 @@ const ID_PARA_NOME_PT: Record<number, string> = {
  * Busca um capítulo completo da API bolls.life (API primária)
  * Usa timeout de 5s para não travar se a API estiver fora do ar
  */
-async function buscarCapituloBolls(livroId: number, capitulo: number): Promise<Versiculo[]> {
+async function buscarCapituloBolls(livroId: number, capitulo: number, versao: string): Promise<Versiculo[]> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 9000);
 
     try {
         const response = await fetch(
-            `https://bolls.life/get-chapter/NTLH/${livroId}/${capitulo}/`,
+            `https://bolls.life/get-chapter/${versao}/${livroId}/${capitulo}/`,
             { headers: { 'Accept': 'application/json' }, signal: controller.signal }
         );
 
@@ -225,52 +226,17 @@ async function buscarCapituloBolls(livroId: number, capitulo: number): Promise<V
 }
 
 /**
- * Fallback: busca capítulo da API bible-api.com (tradução Almeida)
- * Aceita nomes de livros em português diretamente
- */
-async function buscarCapituloFallback(livroId: number, capitulo: number): Promise<Versiculo[]> {
-    const nomeLivro = ID_PARA_NOME_PT[livroId];
-    if (!nomeLivro) {
-        console.error('❌ [BIBLE-API-FALLBACK] Livro não encontrado para ID:', livroId);
-        return [];
-    }
-
-    try {
-        const url = `https://bible-api.com/${encodeURIComponent(nomeLivro)}+${capitulo}?translation=almeida`;
-        console.log('🔄 [BIBLE-API-FALLBACK] Buscando:', url);
-
-        const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
-
-        if (!response.ok) {
-            console.error('❌ [BIBLE-API-FALLBACK] Erro HTTP:', response.status);
-            return [];
-        }
-
-        const data = await response.json();
-        if (data.verses && Array.isArray(data.verses)) {
-            return data.verses.map((v: { verse: number; text: string }) => ({
-                verse: v.verse,
-                text: (v.text || '').replace(/\s+/g, ' ').trim()
-            }));
-        }
-        return [];
-    } catch (error) {
-        console.error('❌ [BIBLE-API-FALLBACK] Erro ao buscar capítulo:', error);
-        return [];
-    }
-}
-
-/**
  * Busca um capítulo completo: cache local (IndexedDB) primeiro, depois
- * bolls.life com RETRY, depois bible-api.com. Antes, um timeout de 5s
+ * bolls.life com RETRY, sempre na versão escolhida. Antes, um timeout de 5s
  * descartava o capítulo em silêncio — na Leitura do Dia isso encolhia a
  * leitura (o João do fim sumia e o dia "completava" na parte errada).
  */
-export async function buscarCapitulo(livroId: number, capitulo: number): Promise<Versiculo[]> {
+export async function buscarCapitulo(livroId: number, capitulo: number, codigo = 'NTLH'): Promise<Versiculo[]> {
+    const versao = versaoValida(codigo).codigo;
     // 0. Cache local: instantâneo, funciona offline e imune a queda de API
     if (typeof window !== 'undefined') {
         try {
-            const cached = await getCachedChapter('NTLH', livroId, capitulo);
+            const cached = await getCachedChapter(versao, livroId, capitulo);
             if (cached && cached.length > 0) return cached;
         } catch { /* IndexedDB indisponível — segue para a rede */ }
     }
@@ -281,17 +247,14 @@ export async function buscarCapitulo(livroId: number, capitulo: number): Promise
     // de limite): a fonte oscila e a leitura ficava com "Faltou carregar".
     for (let tentativa = 1; tentativa <= 3 && resultado.length === 0; tentativa++) {
         if (tentativa > 1) await new Promise((ok) => setTimeout(ok, 600 * (tentativa - 1)));
-        resultado = await buscarCapituloBolls(livroId, capitulo);
+        resultado = await buscarCapituloBolls(livroId, capitulo, versao);
     }
 
-    // 2. Fallback para bible-api.com
-    if (resultado.length === 0) {
-        resultado = await buscarCapituloFallback(livroId, capitulo);
-    }
+    // Não trocar a tradução silenciosamente. Capítulo ausente é falha explícita.
 
     // Guarda no cache local para as próximas leituras (e para offline)
     if (resultado.length > 0 && typeof window !== 'undefined') {
-        cacheChapter('NTLH', livroId, capitulo, resultado).catch(() => { });
+        cacheChapter(versao, livroId, capitulo, resultado).catch(() => { });
     }
     return resultado;
 }
@@ -301,7 +264,7 @@ export async function buscarCapitulo(livroId: number, capitulo: number): Promise
  * Suporta referências multi-livro separadas por ";" como "Jeremias 51-52; Lamentações 1"
  * Retorna o texto formatado com números de versículos
  */
-export async function buscarPassagem(referencia: string): Promise<{
+export async function buscarPassagem(referencia: string, versao = 'NTLH'): Promise<{
     textoFormatado: string;
     versiculos: Versiculo[];
     capitulosCarregados: number[];
@@ -333,7 +296,7 @@ export async function buscarPassagem(referencia: string): Promise<{
         }
 
         const resultados = await Promise.all(
-            capitulos.map(cap => buscarCapitulo(livroId, cap))
+            capitulos.map(cap => buscarCapitulo(livroId, cap, versao))
         );
 
         resultados.forEach((versiculos, idx) => {

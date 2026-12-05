@@ -90,3 +90,16 @@ describe('painel da explicação do testamento', () => {
         rolar.mockRestore();
     });
 });
+
+describe('leitura única', () => {
+    it('preserva Ler e Explicar sem apresentar dois testamentos', () => {
+        const onLer=vi.fn(), onExplicar=vi.fn();
+        render(<LeituraPorTestamento opcoes={[{testamento:'AT',referencia:'Gênesis 1-3'}]} atual="AT" onLer={onLer} onExplicar={onExplicar} />);
+        expect(screen.getAllByRole('button')).toHaveLength(2);
+        expect(screen.queryByText('Antigo Testamento')).toBeNull();
+        expect(screen.queryByText('Novo Testamento')).toBeNull();
+        const botoes=screen.getAllByRole('button');
+        fireEvent.click(botoes[0]); fireEvent.click(botoes[1]);
+        expect(onLer).toHaveBeenCalledWith('AT'); expect(onExplicar).toHaveBeenCalledWith('AT');
+    });
+});

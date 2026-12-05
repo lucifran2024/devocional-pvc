@@ -1,6 +1,7 @@
 ﻿import { createClient } from '@supabase/supabase-js';
 import { withRetry, CircuitBreaker } from './retry';
 import { buildDnaGeracaoRecords } from './dna-processing';
+import { passagemDoPlanoAnual } from './plano-anual';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -840,6 +841,8 @@ function passagemGuardadaNoAparelho(data: string): PassagemSecao6 | null {
  * Busca a passagem do dia diretamente do arquivo SECAO6.TXT no Storage
  */
 export async function getPassagemFromStorage(dataPreferida: string): Promise<PassagemSecao6 | null> {
+    const novoPlano = passagemDoPlanoAnual(dataPreferida);
+    if (novoPlano) return novoPlano;
     console.log(`📦 [STORAGE] Buscando SECAO6.TXT para data: ${dataPreferida}`);
 
     try {
@@ -1104,6 +1107,8 @@ export async function getPassagemFromDB(dataPreferida: string): Promise<Passagem
 import { getPassagemDoDia } from './secao6';
 
 export async function getPassagemUnificada(dataPreferida: string): Promise<PassagemSecao6 | null> {
+    const novoPlano = passagemDoPlanoAnual(dataPreferida);
+    if (novoPlano) return novoPlano;
     // 0. Sem internet: o calendário guardado no aparelho responde na hora
     //    (antes o app esperava a rede falhar duas vezes e ficava sem leitura).
     const semRede = typeof navigator !== 'undefined' && navigator.onLine === false;

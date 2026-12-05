@@ -1,4 +1,5 @@
-import { supabase } from '@/lib/supabase';
+import { supabase, getDataHoje } from '@/lib/supabase';
+import { PLANO_ANUAL, diaDoPlanoAnual, datasDoCicloAnual } from './plano-anual';
 
 // ===========================================
 // LEITURA DIÁRIA — marcação de "lido" por data e progresso anual.
@@ -20,6 +21,7 @@ export interface ProgressoLeituraAnual {
 let _totalDiasCache: number | null = null;
 
 export async function getTotalDiasPlano(): Promise<number> {
+    if (diaDoPlanoAnual(getDataHoje())) return PLANO_ANUAL.dias.length;
     if (_totalDiasCache !== null) return _totalDiasCache;
     try {
         const { data, error } = await supabase.storage
@@ -228,10 +230,11 @@ export async function getProgressoLeituraAnual(): Promise<ProgressoLeituraAnual>
     ]);
 
     // Dia completo = registro legado (sem partes) OU todas as partes lidas
-    const datasLidas = (lidasRes.data || [])
+    const todasDatasLidas = (lidasRes.data || [])
         .filter((r: { partes_lidas: number[] | null; total_partes: number | null }) =>
             r.partes_lidas === null || r.partes_lidas.length >= (r.total_partes || 1))
         .map((r: { data: string }) => r.data);
+    const datasLidas = datasDoCicloAnual(todasDatasLidas, getDataHoje());
     const lidos = datasLidas.length;
     const pct = total > 0 ? Math.round((lidos / total) * 100) : 0;
 

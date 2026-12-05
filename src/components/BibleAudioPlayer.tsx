@@ -37,6 +37,7 @@ export function BibleAudioPlayer({
     capitulo,
     livroId,
     livroNome,
+    versao = 'NTLH',
     onVerseChange,
     className = '',
 }: {
@@ -44,6 +45,7 @@ export function BibleAudioPlayer({
     capitulo: number;
     livroId: number;
     livroNome?: string;
+    versao?: string;
     onVerseChange?: (verse: number | null, chapter?: number) => void;
     className?: string;
 }) {
@@ -337,7 +339,7 @@ export function BibleAudioPlayer({
         try {
             ms.metadata = new MediaMetadata({
                 title: referencia,
-                artist: `Bíblia NTLH · ${fonteAtual || nomeDaVoz(voz)}`,
+                artist: `Bíblia ${versao} · ${fonteAtual || nomeDaVoz(voz)}`,
                 album: 'PVC Bíblia',
                 artwork: [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
             });
@@ -350,7 +352,7 @@ export function BibleAudioPlayer({
         } catch {
             // navegador sem suporte completo
         }
-    }, [estado, referencia, voz, fonteAtual]);
+    }, [estado, referencia, voz, fonteAtual, versao]);
 
     const barra = ativo && typeof document !== 'undefined' ? createPortal(
         <div

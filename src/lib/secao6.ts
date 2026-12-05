@@ -2,6 +2,8 @@
 // SEÇÃO 6 - Passagem do Dia (Local JSON)
 // ===========================================
 
+import { passagemDoPlanoAnual } from './plano-anual';
+
 export interface InsightPreMinerado {
     tese: string;
     familia: string;
@@ -125,7 +127,7 @@ const SECAO6_DATA: PassagemSecao6[] = [
  * Busca a passagem do dia pela data (formato YYYY-MM-DD)
  */
 export function getPassagemDoDia(data: string): PassagemSecao6 | null {
-    const passagem = SECAO6_DATA.find(p => p.data === data);
+    const passagem = passagemDoPlanoAnual(data) ?? SECAO6_DATA.find(p => p.data === data);
     return passagem || null;
 }
 

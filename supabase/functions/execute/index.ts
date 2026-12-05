@@ -806,7 +806,11 @@ Deno.serve(async (req) => {
 
   try {
     // 2. Receber dados do Frontend
-    const { modo_id, data, fonte_rss, pergunta, filtros, referencia, versiculos, parte, quantidade_versiculos, contexto, tipo_estudo, testamento, force_live_refresh } = await req.json();
+    const { modo_id, data, fonte_rss, pergunta, filtros, referencia, versiculos, parte, quantidade_versiculos, contexto, tipo_estudo, testamento, force_live_refresh, versao, passagem_unica } = await req.json();
+    const versoesLeitura: Record<string, string> = { NTLH: 'NTLH', NVIPT: 'NVI', ARA: 'ARA', NAA: 'NAA', NVT: 'NVT', KJA: 'KJA', ARC09: 'ARC', ACF11: 'ACF', ALM21: 'A21', MENS: 'MSG' };
+    const codigoVersao = typeof versao === 'string' && Object.hasOwn(versoesLeitura, versao) ? versao : 'NTLH';
+    const nomeVersaoLeitura = versoesLeitura[codigoVersao];
+    const cachePorVersao = (tipo: string) => codigoVersao === 'NTLH' ? tipo : `${tipo}_${codigoVersao}`;
     console.log(`🚀 Iniciando execução. Modo: ${modo_id}, Data: ${data}, Fonte RSS: ${fonte_rss || 'auto'}, Refresh ao vivo: ${force_live_refresh ? 'sim' : 'nao'}`);
     if (pergunta) console.log(`💬 Pergunta do chat: ${pergunta.substring(0, 100)}...`);
     if (filtros) console.log(`🔍 Filtros:`, filtros);
@@ -2024,7 +2028,8 @@ Gere agora:
       const quantidadeVersiculos = Number.isFinite(quantidadeInformada) && quantidadeInformada > 0
         ? quantidadeInformada
         : Math.max(1, versiculosTexto.split('\n').filter((linha: string) => /^\s*\d+\s/.test(linha)).length);
-      const { maxPalavras: maxPalavrasExplicacao, maxTokens: maxTokensExplicacao } = limitesExplicacao(quantidadeVersiculos);
+      const { maxPalavras: maxPalavrasExplicacao,
+        versao: nomeVersaoLeitura, maxTokens: maxTokensExplicacao } = limitesExplicacao(quantidadeVersiculos);
 
       console.log(`📖 Referência: ${referenciaPassagem}, Parte: ${parteAtual}, Versículos: ${quantidadeVersiculos}`);
 
@@ -2039,7 +2044,7 @@ Gere agora:
             .from('estudo_cache')
             .select('resultado')
             .eq('referencia', referenciaPassagem)
-            .eq('tipo_estudo', CACHE_EXPLICAR)
+            .eq('tipo_estudo', cachePorVersao(CACHE_EXPLICAR))
             .maybeSingle();
           if (guardada?.resultado) {
             console.log(`⚡ [EXPLICAR PASSAGEM] Explicação guardada: ${referenciaPassagem}`);
@@ -2118,7 +2123,7 @@ Gere agora:
       if (cacheExplicar) {
         try {
           await cacheExplicar.from('estudo_cache').upsert(
-            { referencia: referenciaPassagem, tipo_estudo: CACHE_EXPLICAR, resultado: explicacao },
+            { referencia: referenciaPassagem, tipo_estudo: cachePorVersao(CACHE_EXPLICAR), resultado: explicacao },
             { onConflict: 'referencia,tipo_estudo' }
           );
         } catch (erroCache) {
@@ -2172,7 +2177,7 @@ Gere agora:
             .from('estudo_cache')
             .select('resultado')
             .eq('referencia', referenciaTestamento)
-            .eq('tipo_estudo', CACHE_EXPLICAR_TESTAMENTO)
+            .eq('tipo_estudo', cachePorVersao(CACHE_EXPLICAR_TESTAMENTO))
             .maybeSingle();
           if (guardada?.resultado) {
             console.log(`⚡ [EXPLICAR TESTAMENTO] Explicação guardada: ${referenciaTestamento}`);
@@ -2209,6 +2214,8 @@ Gere agora:
         quantidade: quantidadeVersiculos,
         contexto,
         maxPalavras,
+        versao: nomeVersaoLeitura,
+        passagemUnica: passagem_unica === true,
       });
       const llmTestamento = await gerarTestamento(promptTestamento, 0.3, MODELOS_EXPLICAR_TUNEL, TEMPO_ESCRITA_TESTAMENTO_MS);
       if (!llmTestamento.ok || !llmTestamento.text) {
@@ -2235,7 +2242,7 @@ Gere agora:
       if (cacheTestamento) {
         try {
           await cacheTestamento.from('estudo_cache').upsert(
-            { referencia: referenciaTestamento, tipo_estudo: CACHE_EXPLICAR_TESTAMENTO, resultado: explicacaoTestamento },
+            { referencia: referenciaTestamento, tipo_estudo: cachePorVersao(CACHE_EXPLICAR_TESTAMENTO), resultado: explicacaoTestamento },
             { onConflict: 'referencia,tipo_estudo' }
           );
         } catch (erroCache) {
@@ -2264,7 +2271,7 @@ Gere agora:
       // 03/10/2026: Meditar e Viver (aplicacao_pratica) e Fixar em 1 Minuto
       // (sintese_rapida) refeitos — cache novo, modelo do app e citações conferidas.
       const estudoNovo = Boolean(CACHE_ESTUDOS[tipoEstudo]);
-      const chaveCacheEstudo = CACHE_ESTUDOS[tipoEstudo] || tipoEstudo;
+      const chaveCacheEstudo = cachePorVersao(CACHE_ESTUDOS[tipoEstudo] || tipoEstudo);
 
       // CACHE: o estudo é determinístico por (referência, tipo). Se já existe,
       // retorna instantaneamente — sem chamar a IA.
@@ -2294,8 +2301,8 @@ Gere agora:
 
       if (estudoNovo) {
         const promptEstudo = tipoEstudo === 'aplicacao_pratica'
-          ? montarPromptMeditar({ referencia: referenciaPassagem, versiculos: versiculosTexto })
-          : montarPromptFixar({ referencia: referenciaPassagem, versiculos: versiculosTexto });
+          ? montarPromptMeditar({ referencia: referenciaPassagem, versiculos: versiculosTexto, versao: nomeVersaoLeitura })
+          : montarPromptFixar({ referencia: referenciaPassagem, versiculos: versiculosTexto, versao: nomeVersaoLeitura });
         const epEstudo = get9RouterEndpoint();
         const llmNovo = await gerarPalavraComReserva({
           prompt: promptEstudo,

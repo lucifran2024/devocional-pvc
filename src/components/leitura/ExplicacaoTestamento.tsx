@@ -42,7 +42,8 @@ export function LeituraPorTestamento({ opcoes, atual, onLer, onExplicar }: {
     return (
         <div data-leitura-por-testamento className={`grid w-full gap-2 ${opcoes.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
             {opcoes.map(o => {
-                const nome = NOME_TESTAMENTO[o.testamento];
+                const unica = opcoes.length === 1;
+                const nome = unica ? 'Leitura de hoje' : NOME_TESTAMENTO[o.testamento];
                 const ativo = atual === o.testamento;
                 return (
                     <div
@@ -54,7 +55,7 @@ export function LeituraPorTestamento({ opcoes, atual, onLer, onExplicar }: {
                         <button
                             type="button"
                             onClick={() => onLer(o.testamento)}
-                            aria-label={`Ler o ${nome}: ${o.referencia}`}
+                            aria-label={unica ? `Ler a passagem: ${o.referencia}` : `Ler o ${nome}: ${o.referencia}`}
                             className="flex min-h-[76px] w-full flex-col justify-center px-4 pb-2 pt-3 text-left transition-opacity active:opacity-70"
                         >
                             <span className="flex items-center gap-1 text-xs font-semibold text-text-muted group-data-[ativo=true]:text-campo-suave">
@@ -70,7 +71,7 @@ export function LeituraPorTestamento({ opcoes, atual, onLer, onExplicar }: {
                             <button
                                 type="button"
                                 onClick={() => onExplicar(o.testamento)}
-                                aria-label={`Explicar o ${nome} inteiro: ${o.referencia}`}
+                                aria-label={unica ? `Explicar a passagem inteira: ${o.referencia}` : `Explicar o ${nome} inteiro: ${o.referencia}`}
                                 className="flex min-h-11 w-full items-center justify-center rounded-full bg-amber-500/15 px-3 text-sm font-semibold text-amber-800 transition-colors hover:bg-amber-500/25 active:scale-[0.98] group-data-[ativo=true]:bg-campo-toque group-data-[ativo=true]:text-campo-texto dark:text-amber-300"
                             >
                                 Explicar
@@ -90,6 +91,7 @@ export interface PainelExplicacaoTestamentoProps {
     carregando: boolean;
     erro: boolean;
     fontSize?: number;
+    passagemUnica?: boolean;
     onFechar: () => void;
     onTentarDeNovo: () => void;
 }
@@ -101,6 +103,7 @@ export function PainelExplicacaoTestamento({
     carregando,
     erro,
     fontSize = 18,
+    passagemUnica = false,
     onFechar,
     onTentarDeNovo,
 }: PainelExplicacaoTestamentoProps) {
@@ -116,7 +119,7 @@ export function PainelExplicacaoTestamento({
         <div
             role="dialog"
             aria-modal="true"
-            aria-label={`Explicação do ${NOME_TESTAMENTO[testamento]}: ${referencia}`}
+            aria-label={passagemUnica ? `Explicação da passagem: ${referencia}` : `Explicação do ${NOME_TESTAMENTO[testamento]}: ${referencia}`}
             className="fixed inset-0 z-[70] flex flex-col bg-surface-0 animate-in fade-in slide-in-from-bottom-2 duration-200"
         >
             <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-4 py-3">
@@ -124,7 +127,7 @@ export function PainelExplicacaoTestamento({
                     <p className="text-[10px] uppercase tracking-[0.18em] text-text-muted font-semibold truncate">
                         Explicação da leitura de hoje
                     </p>
-                    <h2 className="font-bold text-text-primary text-base truncate">{NOME_TESTAMENTO[testamento]} · {referencia}</h2>
+                    <h2 className="font-bold text-text-primary text-base truncate">{passagemUnica ? referencia : `${NOME_TESTAMENTO[testamento]} · ${referencia}`}</h2>
                 </div>
                 <button
                     type="button"

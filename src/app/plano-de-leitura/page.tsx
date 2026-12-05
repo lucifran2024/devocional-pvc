@@ -21,6 +21,7 @@ import {
     atualizarNotaBiblia,
     type BibliaInteracao
 } from '@/lib/supabase';
+import { VERSOES_BIBLIA, versaoValida, lerVersaoPlano, salvarVersaoPlano } from '@/lib/versoes-biblia';
 import { getPassagemDoDia, getTeseCentral, type PassagemSecao6 } from '@/lib/secao6';
 import { CosmicBackground } from '@/components/ui/CosmicBackground';
 import { BackButton } from '@/components/ui/BackButton';
@@ -120,6 +121,7 @@ function VersiculosInterativos({
     readingAlign,
     lexico,
     versiculosChave,
+    versao = 'NTLH',
 }: {
     versiculos: Versiculo[];
     referencia: string;
@@ -132,6 +134,7 @@ function VersiculosInterativos({
     readingAlign: ReadingAlign;
     lexico?: string[];
     versiculosChave?: Map<string, string>;
+    versao?: string;
 }) {
     // Índice no array de versículos (único mesmo com capítulos repetidos)
     const [versiculoSelecionadoIdx, setVersiculoSelecionadoIdx] = useState<number | null>(null);
@@ -300,7 +303,7 @@ function VersiculosInterativos({
         const v = versiculos[versiculoSelecionadoIdx];
         if (!v) return;
         const cap = getCapitulo(v);
-        const texto = `"${v.text}" — ${livroNome} ${cap}:${v.verse}`;
+        const texto = `"${v.text}" — ${livroNome} ${cap}:${v.verse} (${versaoValida(versao).nome})`;
         await navigator.clipboard.writeText(texto);
         success('Versículo copiado!');
     };
@@ -363,7 +366,7 @@ function VersiculosInterativos({
     const montarTextoSelecao = (): string => {
         const vs = [...selecaoCopia].sort((a, b) => a - b).map(i => versiculos[i]).filter(Boolean);
         const corpo = vs.map(v => `${v.verse} ${v.text}`).join('\n');
-        return `${montarReferenciaSelecao(vs)}\n\n${corpo}`;
+        return `${montarReferenciaSelecao(vs)} (${versaoValida(versao).nome})\n\n${corpo}`;
     };
 
     const handleCopiarSelecao = async () => {
@@ -392,7 +395,7 @@ function VersiculosInterativos({
         const v = versiculos[versiculoSelecionadoIdx];
         if (!v) return;
         const cap = getCapitulo(v);
-        const texto = `"${v.text}"\n— ${livroNome} ${cap}:${v.verse}`;
+        const texto = `"${v.text}"\n— ${livroNome} ${cap}:${v.verse} (${versaoValida(versao).nome})`;
         if (navigator.share) {
             try { await navigator.share({ title: `${livroNome} ${cap}:${v.verse}`, text: texto }); } catch { /* cancelled */ }
         } else {
@@ -419,6 +422,7 @@ function VersiculosInterativos({
             const { data, error: invokeError } = await supabase.functions.invoke('execute', {
                 body: {
                     modo_id: 'explicar_passagem',
+                    versao,
                     data: new Date().toISOString().split('T')[0],
                     referencia: `${livroNome} ${cap}:${v.verse}`,
                     versiculos: `(${v.verse}) ${v.text}`,
@@ -468,7 +472,8 @@ function VersiculosInterativos({
             {livroId ? (
                 <div className="mb-4">
                     <BibleAudioPlayer
-                        key={`${livroId}-${capitulo}`}
+                        key={`${livroId}-${capitulo}-${versao}`}
+                        versao={versaoValida(versao).nome}
                         versiculos={versiculos}
                         capitulo={capitulo}
                         livroId={livroId}
@@ -715,7 +720,7 @@ type MenuOption = '1' | '2' | '3' | '4' | null;
 
 const MENU_OPTIONS = [
     { id: '1', icon: Book, label: 'Ler Passagem', desc: 'Texto bíblico puro, leitura rápida.' },
-    { id: '2', icon: Search, label: 'Entender a Passagem', desc: 'O Antigo e o Novo Testamento de hoje, capítulo por capítulo.' },
+    { id: '2', icon: Search, label: 'Entender a Passagem', desc: 'A leitura de hoje, capítulo por capítulo.' },
     { id: '3', icon: Rocket, label: 'Meditar e Viver', desc: 'Verso-chave, perguntas e um desafio para hoje.' },
     { id: '4', icon: Zap, label: 'Fixar em 1 Minuto', desc: 'Resumo, 3 pontos e teste rápido para lembrar.' },
 ] as const;
@@ -825,7 +830,7 @@ function ContextoDaParte({ livroId, capitulo, livroNome }: {
     );
 }
 
-function ChatBubble({ message, versiculosInterativos, livroInfo, readingFontSize, readingLineHeight, readingAlign, lexico, mostrarContexto, versiculosChave }: {
+function ChatBubble({ message, versiculosInterativos, livroInfo, readingFontSize, readingLineHeight, readingAlign, lexico, mostrarContexto, versiculosChave, versao = 'NTLH' }: {
     message: ChatMessage;
     versiculosInterativos?: Versiculo[];
     livroInfo?: { abrev: string; nome: string; capitulo: number; livroId?: number };
@@ -835,6 +840,7 @@ function ChatBubble({ message, versiculosInterativos, livroInfo, readingFontSize
     lexico?: string[];
     mostrarContexto?: boolean;
     versiculosChave?: Map<string, string>;
+    versao?: string;
 }) {
     const isUser = message.role === 'user';
     const temVersiculosInterativos = message.content.includes('%%VERSICULOS_INTERATIVOS%%') && versiculosInterativos && versiculosInterativos.length > 0 && livroInfo;
@@ -870,6 +876,7 @@ function ChatBubble({ message, versiculosInterativos, livroInfo, readingFontSize
 
                     {/* Versículos interativos - sem container extra */}
                     <VersiculosInterativos
+                        key={`${livroInfo!.livroId}-${livroInfo!.capitulo}-${versao}`}
                         versiculos={versiculosInterativos!}
                         referencia={`${livroInfo!.nome} ${livroInfo!.capitulo}`}
                         livroAbrev={livroInfo!.abrev}
@@ -881,6 +888,7 @@ function ChatBubble({ message, versiculosInterativos, livroInfo, readingFontSize
                         readingAlign={readingAlign}
                         lexico={lexico}
                         versiculosChave={versiculosChave}
+                        versao={versao}
                     />
 
                     {/* Texto depois dos versículos (a explicação, quando pedida) */}
@@ -979,6 +987,11 @@ function PlanoLeituraContent() {
     const [currentPage, setCurrentPage] = useState(1);  // Track reading progress
     const currentPageRef = useRef(1);  // Ref for immediate access
     const [bibleData, setBibleData] = useState<{ textoFormatado: string; versiculos: Versiculo[]; capitulosCarregados: number[]; capitulosFaltantes?: string[] } | null>(null);
+    const [versao, setVersao] = useState('NTLH');
+    const [versaoPronta, setVersaoPronta] = useState(false);
+    const [carregandoTexto, setCarregandoTexto] = useState(false);
+    const [erroTexto, setErroTexto] = useState(false);
+    useEffect(() => { setVersao(lerVersaoPlano()); setVersaoPronta(true); }, []);
     const [reloadTextoTick, setReloadTextoTick] = useState(0); // recarrega capítulos que falharam
     const [versiculosPaginaAtual, setVersiculosPaginaAtual] = useState<Versiculo[]>([]);
     const [livroInfoAtual, setLivroInfoAtual] = useState<{ abrev: string; nome: string; capitulo: number; livroId?: number }>({ abrev: '', nome: '', capitulo: 0 });
@@ -1194,20 +1207,35 @@ function PlanoLeituraContent() {
         setLivroInfoAtual({ abrev: '', nome: '', capitulo: 0 });
     }, [isPlanoMode, planoId, diaExibido]);
 
-    // Carregar texto bíblico da API quando a passagem estiver disponível
+    // A troca preserva a parte lida, mas nunca apresenta texto/explicação da versão anterior.
+    const trocarVersaoLeitura = (codigo: string) => {
+        if (codigo === versao || isProcessing || isLoadingExplicacao) return;
+        const escolhida = versaoValida(codigo).codigo;
+        salvarVersaoPlano(escolhida);
+        setVersiculosPaginaAtual([]);
+        setBibleData(null);
+        setExplicacaoTestamento(null);
+        setErroExplicacao(false);
+        setMessages(prev => prev.map(m => m.content.includes('%%VERSICULOS_INTERATIVOS%%')
+            ? { ...m, content: m.content.split('%%VERSICULOS_INTERATIVOS%%')[0] + '%%VERSICULOS_INTERATIVOS%%\n\n%%EXPLICACAO_SLOT%%' }
+            : m));
+        setVersao(escolhida);
+    };
+
     useEffect(() => {
-        async function loadBibleText() {
-            if (passagem?.referencia) {
-                console.log('📖 Carregando texto bíblico para:', passagem.referencia);
-                const data = await buscarPassagem(passagem.referencia);
-                if (data) {
-                    setBibleData(data);
-                    console.log('✅ Carregados', data.versiculos.length, 'versículos');
-                }
-            }
-        }
-        loadBibleText();
-    }, [passagem?.referencia, reloadTextoTick]);
+        if (!passagem?.referencia || !versaoPronta) return;
+        let cancelado = false;
+        setCarregandoTexto(true);
+        setErroTexto(false);
+        buscarPassagem(passagem.referencia, versao).then(data => {
+            if (cancelado) return;
+            setBibleData(data);
+            if (!data) setErroTexto(true);
+        }).catch(() => {
+            if (!cancelado) { setBibleData(null); setErroTexto(true); }
+        }).finally(() => { if (!cancelado) setCarregandoTexto(false); });
+        return () => { cancelado = true; };
+    }, [passagem?.referencia, reloadTextoTick, versao, versaoPronta]);
 
 
     // Re-sync versículos quando bibleData carrega (corrige race condition)
@@ -1846,6 +1874,7 @@ Escolha o caminho e comece quando quiser.`;
         const { data, error: invokeError } = await supabase.functions.invoke('execute', {
             body: {
                 modo_id: 'explicar_passagem',
+                versao,
                 data: new Date().toISOString().split('T')[0],
                 referencia: pedido.referencia,
                 versiculos: pedido.versiculos,
@@ -1875,7 +1904,7 @@ Escolha o caminho e comece quando quiser.`;
         if (!versiculosTexto) return null;
 
         // Cache de sessão (instantâneo na 2ª vez no mesmo aparelho); v2 = estudos novos
-        const cacheKey = `estudo:${estudoNovo ? 'v2:' : ''}${passagem.referencia}:${tipoEstudo}`;
+        const cacheKey = `estudo:${estudoNovo ? 'v2:' : ''}${passagem.referencia}:${tipoEstudo}:${versao}`;
         if (typeof window !== 'undefined') {
             const local = sessionStorage.getItem(cacheKey);
             if (local) return local;
@@ -1884,6 +1913,7 @@ Escolha o caminho e comece quando quiser.`;
         const { data, error: invokeError } = await supabase.functions.invoke('execute', {
             body: {
                 modo_id: 'estudo_biblico',
+                versao,
                 data: new Date().toISOString().split('T')[0],
                 referencia: passagem.referencia,
                 versiculos: versiculosTexto,
@@ -1926,8 +1956,9 @@ Escolha o caminho e comece quando quiser.`;
 
     useEffect(() => {
         if (!passagem?.referencia || !bibleData) return;
-        if (chaveDisparadoRef.current === passagem.referencia) return;
-        chaveDisparadoRef.current = passagem.referencia;
+        const chaveVersao = `${passagem.referencia}:${versao}`;
+        if (chaveDisparadoRef.current === chaveVersao) return;
+        chaveDisparadoRef.current = chaveVersao;
         setVersiculosChave(new Map());
 
         // Converte a resposta JSON da IA em Map "cap:verso" → tipo
@@ -1952,7 +1983,7 @@ Escolha o caminho e comece quando quiser.`;
         let cancelado = false;
         (async () => {
             try {
-                const cacheKey = `estudo:${passagem.referencia}:versiculos_chave`;
+                const cacheKey = `estudo:${passagem.referencia}:versiculos_chave:${versao}`;
                 let raw = typeof window !== 'undefined' ? sessionStorage.getItem(cacheKey) : null;
 
                 if (!raw) {
@@ -1965,6 +1996,7 @@ Escolha o caminho e comece quando quiser.`;
                     const { data } = await supabase.functions.invoke('execute', {
                         body: {
                             modo_id: 'estudo_biblico',
+                            versao,
                             data: new Date().toISOString().split('T')[0],
                             referencia: passagem.referencia,
                             versiculos: versiculosTexto,
@@ -1982,7 +2014,7 @@ Escolha o caminho e comece quando quiser.`;
         })();
         return () => { cancelado = true; };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [passagem?.referencia, bibleData]);
+    }, [passagem?.referencia, bibleData, versao]);
 
     // Sem pré-carregamento (03/10/2026): os estudos do menu são gerados só ao
     // tocar e ficam guardados para todos, como o Explicar (decisão de 02/10).
@@ -1995,8 +2027,8 @@ Escolha o caminho e comece quando quiser.`;
 
         // Sem os versículos carregados, o total de partes seria 1 e o dia
         // poderia ser concluído por engano — espera o carregamento.
-        if ((isPlanoMode || activeOption === '1') && !bibleData) {
-            return 'A leitura ainda está carregando. Tente novamente em instantes.';
+        if ((isPlanoMode || activeOption === '1') && (!bibleData || bibleData.capitulosFaltantes?.length)) {
+            return 'A leitura ainda não está completa. Carregue todos os capítulos antes de continuar.';
         }
 
         // OPÇÃO 1: LEITURA GUIADA (Paginação Dinâmica)
@@ -2141,7 +2173,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
         const grupos = getCapitulosAgrupados();
         const pedido = montarPedidoTestamento(grupos, testamento, livroInfoAtual.nome);
         if (!pedido) return null;
-        const chave = pedido.referencia;
+        const chave = `${pedido.referencia}:${versao}`;
 
         let pendente = explicacoesTestamentoRef.current.get(chave);
         if (!pendente) {
@@ -2149,6 +2181,8 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                 const { data, error: invokeError } = await supabase.functions.invoke('execute', {
                     body: {
                         modo_id: 'explicar_testamento',
+                        versao,
+                        passagem_unica: opcoesTestamento.length === 1,
                         data: new Date().toISOString().split('T')[0],
                         testamento,
                         referencia: pedido.referencia,
@@ -2167,7 +2201,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
             explicacoesTestamentoRef.current.set(chave, pendente);
             pendente.catch(() => explicacoesTestamentoRef.current.delete(chave));
         }
-        return { referencia: chave, pendente };
+        return { referencia: pedido.referencia, pendente };
     };
 
     const handleExplicarTestamento = async (testamento: Testamento) => {
@@ -2197,7 +2231,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
             return busca ? [{ t, busca }] : [];
         });
         const partes = await Promise.all(buscas.map(async ({ t, busca }) => {
-            const titulo = `### ${NOME_TESTAMENTO[t]} · ${busca.referencia}`;
+            const titulo = buscas.length === 1 ? `### ${busca.referencia}` : `### ${NOME_TESTAMENTO[t]} · ${busca.referencia}`;
             try {
                 // o título de cada testamento substitui o "Explicação de …" do formatador
                 return `${titulo}\n\n${(await busca.pendente).replace(/^### .*\n+/, '')}`;
@@ -2578,6 +2612,17 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                                     </div>
                                 </div>
 
+                                {lendoTexto && (
+                                    <label className="flex shrink-0 items-center gap-1">
+                                        <span className="sr-only">Versão da Bíblia</span>
+                                        <select aria-label="Versão da Bíblia" value={versao}
+                                            disabled={isProcessing || isLoadingExplicacao || Boolean(explicacaoTestamento?.carregando)}
+                                            onChange={e => trocarVersaoLeitura(e.target.value)}
+                                            className="min-h-11 rounded-full bg-surface-2 px-2 text-base font-semibold text-text-primary">
+                                            {VERSOES_BIBLIA.map(v => <option key={v.codigo} value={v.codigo}>{v.nome}</option>)}
+                                        </select>
+                                    </label>
+                                )}
                                 <button
                                     type="button"
                                     onClick={() => setMostrarAjustesLeitura(v => !v)}
@@ -2657,6 +2702,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                         {explicacaoTestamento && (
                             <PainelExplicacaoTestamento
                                 testamento={explicacaoTestamento.testamento}
+                                passagemUnica={opcoesTestamento.length === 1}
                                 referencia={explicacaoTestamento.referencia}
                                 conteudo={explicacaoTestamento.conteudo}
                                 carregando={explicacaoTestamento.carregando}
@@ -2735,11 +2781,14 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                                     </button>
                                 </div>
                             )}
+                            {carregandoTexto && <p role="status" className="px-3 py-4 text-sm text-text-secondary">Carregando {versaoValida(versao).nome}…</p>}
+                            {erroTexto && <div role="alert" className="cartao px-4 py-4"><p>Não foi possível carregar {versaoValida(versao).nome}. Nenhuma outra tradução foi exibida no lugar.</p><button className="min-h-11 mt-2 font-semibold" onClick={() => setReloadTextoTick(t => t + 1)}>Tentar de novo</button></div>}
                             {messages.map((msg, idx) => {
                                 // Na leitura do texto, a "fala" do leitor ("Quero ver: Ler
                                 // Passagem", "Continuar") é só o comando interno: não aparece.
                                 if (lendoTexto && msg.role === 'user') return null;
                                 const temPlaceholder = msg.content.includes('%%VERSICULOS_INTERATIVOS%%');
+                                if (temPlaceholder && (!bibleData || carregandoTexto)) return null;
                                 const ehUltima = idx === messages.length - 1 && msg.role === 'assistant';
                                 return (
                                     <div key={idx} id={ehUltima ? 'msg-ultima' : undefined} className="scroll-mt-28">
@@ -2753,6 +2802,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                                             lexico={passagem?.lexico_do_dia}
                                             mostrarContexto={!isPlanoMode}
                                             versiculosChave={versiculosChave}
+                                            versao={versao}
                                         />
                                     </div>
                                 );
@@ -2815,7 +2865,7 @@ Você completou a leitura de **${passagem.referencia}**. Medite sobre o que leu 
                                         proxima={seguinte ? { capitulo: nomeCapitulo(seguinte), secao: secaoSeguinte } : null}
                                         passagem={passagem.referencia}
                                         concluida={isPlanoMode ? leituraDiaConcluida : leuHoje}
-                                        ocupado={isProcessing || isLoadingExplicacao}
+                                        ocupado={isProcessing || isLoadingExplicacao || carregandoTexto || Boolean(bibleData.capitulosFaltantes?.length)}
                                         explicando={isLoadingExplicacao}
                                         onContinuar={() => submitMessage('Continuar')}
                                         onExplicar={handleExplicar}
