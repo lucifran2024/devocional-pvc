@@ -1,6 +1,7 @@
 'use client';
 
 import { agruparPorCapitulo, defeitoDoPacote, enderecoDoPacote } from './biblia-pacote';
+import { capituloEhAviso } from './biblia-aviso';
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 
 // ============================================
@@ -123,6 +124,8 @@ export async function getCachedChapter(
         const db = await getDB();
         const key = makeChapterKey(versao, livroId, capitulo);
         const cached = await db.get('chapters', key);
+        // Aviso guardado antes da trava (ex.: protesto no lugar da NVI) não é texto.
+        if (cached && capituloEhAviso(cached.versiculos)) return null;
         return cached ? cached.versiculos : null;
     } catch (err) {
         console.warn('[BIBLE-DB] Erro ao ler cache:', err);
@@ -139,6 +142,7 @@ export async function cacheChapter(
     capitulo: number,
     versiculos: CachedVersiculo[]
 ): Promise<void> {
+    if (capituloEhAviso(versiculos)) return; // aviso da fonte não vai para o aparelho
     try {
         const db = await getDB();
         const key = makeChapterKey(versao, livroId, capitulo);

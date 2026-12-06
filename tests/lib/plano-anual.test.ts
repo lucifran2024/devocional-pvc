@@ -38,9 +38,12 @@ describe('tradução persistente do leitor',()=>{
         });
         try {
             expect(lerVersaoPlano()).toBe('NTLH');
-            expect(VERSOES_BIBLIA).toHaveLength(10);
-            salvarVersaoPlano('NVIPT');
-            expect(lerVersaoPlano()).toBe('NVIPT');
+            expect(VERSOES_BIBLIA).toHaveLength(9);
+            salvarVersaoPlano('ARA');
+            expect(lerVersaoPlano()).toBe('ARA');
+            // NVI fora da fonte (06/12/2026): a escolha guardada vira NTLH, com o nome certo.
+            valores.set('plano-versao-biblia', 'NVIPT');
+            expect(lerVersaoPlano()).toBe('NTLH');
             expect(versaoValida('inexistente').codigo).toBe('NTLH');
         } finally { vi.unstubAllGlobals(); }
     });

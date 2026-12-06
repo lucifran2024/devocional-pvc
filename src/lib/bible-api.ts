@@ -3,6 +3,7 @@
 // ===========================================
 
 import { getCachedChapter, cacheChapter } from '@/lib/bible-db';
+import { capituloEhAviso } from '@/lib/biblia-aviso';
 import { versaoValida } from '@/lib/versoes-biblia';
 
 export interface Versiculo {
@@ -207,6 +208,11 @@ async function buscarCapituloBolls(livroId: number, capitulo: number, versao: st
 
         const data = await response.json();
         if (Array.isArray(data)) {
+            // A fonte pode mandar "200" com um aviso em todos os versículos (a NVI desde 12/2026).
+            if (capituloEhAviso(data)) {
+                console.error('❌ [BIBLE-API] bolls.life mandou um aviso no lugar do texto:', versao);
+                return [];
+            }
             return data.map((v: { verse: number; text: string }) => ({
                 verse: v.verse,
                 text: v.text

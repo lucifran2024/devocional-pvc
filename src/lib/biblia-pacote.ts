@@ -5,6 +5,8 @@
 // mesma fonte oferece a tradução inteira num arquivo só (uns 6 a 8 MB): este
 // módulo separa esse arquivo em capítulos, prontos para guardar no aparelho.
 
+import { capituloEhAviso } from './biblia-aviso';
+
 export interface CapituloDoPacote {
     livroId: number;
     capitulo: number;
@@ -54,6 +56,7 @@ export function defeitoDoPacote(capitulos: CapituloDoPacote[], capitulosPorLivro
             const c = porChave.get(`${livroId}:${cap}`);
             if (!c || c.versiculos.length === 0) return `falta o capítulo ${livroId}:${cap}`;
             if (c.versiculos.every((v) => !v.text)) return `capítulo ${livroId}:${cap} veio sem texto`;
+            if (capituloEhAviso(c.versiculos)) return `capítulo ${livroId}:${cap} veio com um aviso no lugar do texto`;
         }
     }
     return null;

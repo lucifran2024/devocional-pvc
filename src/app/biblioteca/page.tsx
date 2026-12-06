@@ -13,6 +13,7 @@ import { CosmicBackground } from '@/components/ui/CosmicBackground';
 import { useToast } from '@/hooks/useToast';
 import { ToastContainer } from '@/components/ui/ToastContainer';
 import { getCachedChapter, cacheChapter, searchVersesLocal } from '@/lib/bible-db';
+import { capituloEhAviso } from '@/lib/biblia-aviso';
 import { getPericopes } from '@/lib/bible-pericopes';
 import { OfflineManager } from './components/OfflineManager';
 import { BibliaReadingAlignControls } from './components/BibliaReadingAlignControls';
@@ -92,6 +93,9 @@ async function fetchBibliaComFallback(
         );
         if (resp.ok) {
             const data = await resp.json();
+            // Aviso no lugar do texto (a NVI desde 12/2026): não mostrar nem
+            // trocar em silêncio por Almeida com o rótulo da versão escolhida.
+            if (capituloEhAviso(data)) return [];
             if (Array.isArray(data) && data.length > 0) return data;
         }
     } catch { /* timeout ou erro */ } finally { clearTimeout(timeout); }

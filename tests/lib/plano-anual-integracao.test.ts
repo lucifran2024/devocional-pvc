@@ -8,7 +8,7 @@ describe('regressões da revisão independente', () => {
   const versos=[{verse:1,text:'texto de teste'}];
   const base=hashVersosAudio(versos,1);
   expect(base).toBe(hashVersosAudio(versos,1,'NTLH'));
-  expect(base).not.toBe(hashVersosAudio(versos,1,'NVIPT'));
+  expect(base).not.toBe(hashVersosAudio(versos,1,'ARA'));
   expect(base).not.toBe(hashVersosAudio([{verse:1,text:'outro texto'}],1,'NTLH'));
   expect(base).not.toBe(hashVersosAudio(versos,2,'NTLH'));
  });
