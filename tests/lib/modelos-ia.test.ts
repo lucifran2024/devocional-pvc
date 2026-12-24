@@ -19,6 +19,7 @@ const REMOVIDOS = [
     'meta-llama/llama-3.3-70b-instruct:free',
     'qwen/qwen3-next-80b-a3b-instruct:free',
     'nvidia/nemotron-3-nano-30b-a3b:free',
+    'nvidia/nemotron-3-super-120b-a12b:free',
 ];
 
 const respostaOk = (texto = 'texto gerado') => ({ ok: true, json: async () => ({ choices: [{ message: { content: texto } }] }) }) as Response;

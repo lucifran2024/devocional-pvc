@@ -19,21 +19,20 @@ const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 // ============================================================
 // CADEIAS DE FALLBACK (modelos free verificados em 10/06/2026;
 // revisadas em 01/10/2026: gpt-oss-120b, llama-3.3-70b, qwen3-next e
-// nemotron-3-nano deixaram de ser :free e davam HTTP 404 — saíram)
+// nemotron-3-nano deixaram de ser :free e davam HTTP 404 — saíram;
+// revisadas em 24/12/2026: nemotron-3-super-120b-a12b:free também deu 404 — saiu)
 // ============================================================
 
 // Texto/geração: ordem por qualidade em PT-BR + disponibilidade.
 // deepseek-v4-flash fecha a cadeia: ultra-barato (não :free), contexto 1M —
 // só é acionado se TODOS os modelos free estiverem indisponíveis.
 export const FREE_TEXT_MODELS = [
-    'nvidia/nemotron-3-super-120b-a12b:free',
     'google/gemma-4-31b-it:free',
     'deepseek/deepseek-v4-flash',
 ];
 
 // Function calling (todos suportam tools)
 export const FREE_TOOL_MODELS = [
-    'nvidia/nemotron-3-super-120b-a12b:free',
     'google/gemma-4-31b-it:free',
     'deepseek/deepseek-v4-flash',
 ];
